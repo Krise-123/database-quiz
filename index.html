@@ -1,0 +1,4783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#104a42">
+<title>数据库刷题 · 30 题随机测验</title>
+<style>
+  :root {
+    --paper: #f4efe4;
+    --paper-deep: #ece4d4;
+    --card: #fffdf7;
+    --ink: #1d2925;
+    --muted: #707a73;
+    --line: #d9d0bf;
+    --line-soft: #e8e1d3;
+    --forest: #104a42;
+    --forest-2: #1b6d5f;
+    --mint: #e7f1ec;
+    --accent: #d46235;
+    --accent-soft: #f7e7dd;
+    --gold: #c79a42;
+    --ok: #24764c;
+    --ok-soft: #eaf4ec;
+    --bad: #b54438;
+    --bad-soft: #faece9;
+    --shadow: 0 24px 70px rgba(49, 45, 34, .09);
+    --serif: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif SC", serif;
+    --sans: "Avenir Next", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: var(--sans);
+    background:
+      radial-gradient(circle at 12% -8%, rgba(199, 154, 66, .17), transparent 33rem),
+      radial-gradient(circle at 92% 8%, rgba(27, 109, 95, .13), transparent 30rem),
+      var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .42;
+    background-image:
+      linear-gradient(rgba(77, 67, 48, .035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(77, 67, 48, .035) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(to bottom, #000, transparent 86%);
+  }
+
+  button { font: inherit; }
+  button:focus-visible, a:focus-visible {
+    outline: 3px solid rgba(212, 98, 53, .42);
+    outline-offset: 3px;
+  }
+
+  .shell {
+    position: relative;
+    z-index: 1;
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 26px 0 54px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 6px 0 30px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--forest);
+    color: #fff9ec;
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: -.06em;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
+  }
+  .brand-copy strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 17px;
+    letter-spacing: .02em;
+    font-weight: 700;
+  }
+  .brand-copy span {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .top-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: .04em;
+  }
+  .top-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--forest-2);
+    box-shadow: 0 0 0 4px rgba(27,109,95,.10);
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(290px, .65fr);
+    gap: clamp(28px, 5vw, 76px);
+    align-items: center;
+    padding: clamp(30px, 5vw, 62px);
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.52), transparent 48%),
+      var(--card);
+    border: 1px solid rgba(217, 208, 191, .85);
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    position: relative;
+  }
+  .hero::after {
+    content: "30";
+    position: absolute;
+    right: -15px;
+    bottom: -55px;
+    font-family: var(--serif);
+    font-size: 260px;
+    line-height: 1;
+    color: rgba(16, 74, 66, .035);
+    pointer-events: none;
+    letter-spacing: -.1em;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--forest);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    max-width: 690px;
+    margin: 20px 0 18px;
+    font-family: var(--serif);
+    font-size: clamp(42px, 6.1vw, 78px);
+    font-weight: 700;
+    line-height: .99;
+    letter-spacing: -.055em;
+  }
+  .hero h1 em {
+    color: var(--forest);
+    font-style: normal;
+    position: relative;
+    white-space: nowrap;
+  }
+  .hero h1 em::after {
+    content: "";
+    position: absolute;
+    left: 1%;
+    right: 0;
+    bottom: 3px;
+    height: 9px;
+    background: rgba(212, 98, 53, .18);
+    z-index: -1;
+    border-radius: 5px;
+  }
+  .hero-lead {
+    max-width: 550px;
+    margin: 0;
+    color: #59645e;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 30px 0;
+  }
+  .fact {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 9px 14px;
+    border: 1px solid var(--line-soft);
+    border-radius: 999px;
+    background: rgba(255,255,255,.62);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .fact strong {
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 19px;
+    letter-spacing: -.02em;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn {
+    border: 0;
+    border-radius: 13px;
+    padding: 13px 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 650;
+    font-size: 14px;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn:active:not(:disabled) { transform: translateY(0); }
+  .btn:disabled { cursor: not-allowed; opacity: .46; }
+  .btn-primary {
+    background: var(--forest);
+    color: #fffaf0;
+    box-shadow: 0 10px 24px rgba(16, 74, 66, .18);
+  }
+  .btn-primary:hover:not(:disabled) { background: #0b3f38; }
+  .btn-accent {
+    background: var(--accent);
+    color: #fffaf4;
+    box-shadow: 0 10px 24px rgba(212, 98, 53, .18);
+  }
+  .btn-accent:hover:not(:disabled) { background: #bf5229; }
+  .btn-lg { padding: 17px 25px; font-size: 15px; border-radius: 15px; }
+  .btn-quiet {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .btn-quiet:hover:not(:disabled) { border-color: var(--forest); background: rgba(255,255,255,.5); }
+  .btn-light {
+    background: #fffdf7;
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .btn-light:hover:not(:disabled) { border-color: var(--forest); }
+  .btn-arrow { font-size: 18px; line-height: 1; }
+
+  .rules-card {
+    position: relative;
+    padding: 26px;
+    border-radius: 22px;
+    color: #fdf8ee;
+    background:
+      radial-gradient(circle at 85% 0, rgba(199,154,66,.23), transparent 13rem),
+      linear-gradient(160deg, #123f39, #0b302b);
+    box-shadow: 0 20px 45px rgba(11, 48, 43, .22);
+    transform: rotate(1.2deg);
+  }
+  .rules-card::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 16px;
+    pointer-events: none;
+  }
+  .rules-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    color: rgba(255,255,255,.62);
+    font-size: 10px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+  .stamp {
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 4px 8px;
+    font-size: 9px;
+    letter-spacing: .18em;
+  }
+  .big-number {
+    margin-top: 20px;
+    font-family: var(--serif);
+    font-size: 106px;
+    line-height: .82;
+    letter-spacing: -.08em;
+  }
+  .big-number span {
+    font-size: 27px;
+    letter-spacing: 0;
+    margin-left: 7px;
+    color: rgba(255,255,255,.68);
+  }
+  .rules-card ul {
+    list-style: none;
+    margin: 22px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .rules-card li {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 10px;
+    align-items: start;
+    color: rgba(255,255,255,.75);
+    font-size: 12px;
+    line-height: 1.65;
+  }
+  .rules-card li b {
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .rules-note {
+    margin-top: 25px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(255,255,255,.14);
+    color: rgba(255,255,255,.86);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .start-lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
+    gap: 22px;
+    margin-top: 22px;
+  }
+  .panel {
+    background: rgba(255,253,247,.78);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 26px;
+    backdrop-filter: blur(8px);
+  }
+  .panel-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  .panel-title h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 22px;
+    letter-spacing: -.02em;
+  }
+  .panel-title span {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .panel-title .title-side {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .clear-link {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #a3a59b;
+    font-size: 10px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .clear-link:hover { color: var(--bad); }
+  .chapter-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chapter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px;
+    border: 1px solid var(--line-soft);
+    border-radius: 9px;
+    background: #fffdf8;
+    color: #56615b;
+    font-size: 12px;
+  }
+  .chapter-pill b {
+    color: var(--forest);
+    font-family: var(--serif);
+    font-size: 14px;
+  }
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line);
+  }
+  .how-item span {
+    display: block;
+    color: var(--accent);
+    font-family: var(--serif);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 7px;
+  }
+  .how-item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.65;
+  }
+  .history-wrap { min-height: 100%; }
+  .history-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .history-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .history-row:last-child { border-bottom: 0; }
+  .history-date { color: var(--muted); font-size: 11px; }
+  .history-score {
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1;
+  }
+  .history-score small { color: var(--muted); font-family: var(--sans); font-size: 10px; }
+  .history-bar {
+    width: 62px;
+    height: 4px;
+    background: var(--line-soft);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .history-bar i { display: block; height: 100%; background: var(--forest-2); border-radius: 99px; }
+  .empty-history {
+    min-height: 128px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.7;
+  }
+  .source-note {
+    margin: 22px 2px 0;
+    color: #8a8f86;
+    font-size: 10px;
+    line-height: 1.9;
+  }
+
+  .quiz-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 9px 2px 15px;
+  }
+  .quiz-head h1 {
+    margin: 7px 0 0;
+    font-family: var(--serif);
+    font-size: clamp(30px, 4.5vw, 48px);
+    line-height: 1;
+    letter-spacing: -.045em;
+  }
+  .quiz-count {
+    text-align: right;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .06em;
+    white-space: nowrap;
+  }
+  .quiz-count strong {
+    display: block;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 27px;
+    line-height: 1;
+    letter-spacing: -.03em;
+    margin-bottom: 4px;
+  }
+  .progress-track {
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(83, 74, 59, .11);
+    overflow: hidden;
+    margin-bottom: 26px;
+  }
+  .progress-track span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--forest), var(--forest-2) 65%, var(--gold));
+    transition: width .35s ease;
+  }
+  .quiz-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 22px;
+    align-items: start;
+  }
+  .question-card {
+    min-height: 530px;
+    display: flex;
+    flex-direction: column;
+    padding: 34px;
+    background: var(--card);
+    border: 1px solid rgba(217, 208, 191, .9);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+  }
+  .question-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 26px;
+  }
+  .chapter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: var(--mint);
+    color: var(--forest);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .05em;
+  }
+  .chapter-badge::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .q-number {
+    color: #a5a69d;
+    font-family: var(--serif);
+    font-size: 11px;
+    letter-spacing: .13em;
+  }
+  .question-card h2 {
+    max-width: 760px;
+    margin: 0 0 26px;
+    font-size: clamp(19px, 2.3vw, 25px);
+    font-weight: 650;
+    line-height: 1.62;
+    letter-spacing: -.015em;
+  }
+  .options {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+  .option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--line-soft);
+    border-radius: 13px;
+    background: #fffefa;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.6;
+    transition: border-color .16s ease, background .16s ease, box-shadow .16s ease;
+  }
+  .option:hover {
+    border-color: #a9beb5;
+    background: #fbfdf9;
+  }
+  .option-letter {
+    flex: 0 0 29px;
+    width: 29px;
+    height: 29px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: #8a8e84;
+    font-family: var(--serif);
+    font-size: 12px;
+    font-weight: 700;
+    transition: inherit;
+  }
+  .option-text { flex: 1; }
+  .option-mark {
+    width: 17px;
+    color: var(--forest);
+    font-size: 14px;
+    opacity: 0;
+    transform: scale(.7);
+    transition: .16s ease;
+  }
+  .option.selected {
+    border-color: var(--forest);
+    background: var(--mint);
+    box-shadow: inset 0 0 0 1px var(--forest);
+  }
+  .option.selected .option-letter {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #fffaf0;
+  }
+  .option.selected .option-mark { opacity: 1; transform: scale(1); }
+  .question-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line);
+  }
+  .shortcut-hint {
+    margin: 0 0 13px;
+    color: #9a9c92;
+    font-size: 10px;
+    letter-spacing: .04em;
+  }
+  .shortcut-hint kbd {
+    display: inline-block;
+    min-width: 17px;
+    margin: 0 2px;
+    padding: 2px 4px;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: #fffdf7;
+    color: #747a72;
+    font: 9px/1.2 var(--sans);
+    text-align: center;
+  }
+  .question-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .question-nav .btn { min-width: 106px; }
+  .question-nav .btn:disabled { opacity: .36; }
+
+  .side-panel {
+    position: sticky;
+    top: 22px;
+    padding: 22px;
+    background: rgba(255,253,247,.9);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 18px 45px rgba(49,45,34,.06);
+  }
+  .side-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .side-head strong {
+    font-family: var(--serif);
+    font-size: 19px;
+    letter-spacing: -.02em;
+  }
+  .side-head span {
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+  }
+  .palette-btn {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line-soft);
+    border-radius: 9px;
+    background: #fffefa;
+    color: #767c74;
+    cursor: pointer;
+    font-family: var(--serif);
+    font-size: 12px;
+    transition: .15s ease;
+  }
+  .palette-btn:hover { border-color: var(--forest); color: var(--forest); }
+  .palette-btn.answered {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #fffaf0;
+  }
+  .palette-btn.current {
+    box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
+    position: relative;
+    z-index: 1;
+  }
+  .palette-btn.answered:hover { background: var(--forest-2); }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin: 15px 0 20px;
+    color: var(--muted);
+    font-size: 10px;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .legend-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: #fffefa;
+    border: 1px solid var(--line);
+  }
+  .legend-dot.done { background: var(--forest); border-color: var(--forest); }
+  .legend-dot.now { background: var(--accent); border-color: var(--accent); }
+  .submit-block {
+    padding-top: 18px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .submit-block .btn { width: 100%; }
+  .submit-hint {
+    margin: 10px 0 0;
+    color: #92978e;
+    font-size: 10px;
+    line-height: 1.65;
+    text-align: center;
+  }
+
+  .result-hero {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+    padding: clamp(26px, 4vw, 42px);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .result-hero::after {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    right: -120px;
+    top: -150px;
+    border-radius: 50%;
+    border: 1px solid rgba(16,74,66,.1);
+    box-shadow: 0 0 0 28px rgba(16,74,66,.025), 0 0 0 58px rgba(16,74,66,.018);
+    pointer-events: none;
+  }
+  .score-ring {
+    width: 178px;
+    height: 178px;
+    border-radius: 50%;
+    padding: 11px;
+    background: conic-gradient(var(--forest) 0 var(--pct), #eae3d6 var(--pct) 100%);
+    position: relative;
+  }
+  .score-ring::after {
+    content: "";
+    position: absolute;
+    inset: 11px;
+    border-radius: 50%;
+    background: var(--card);
+  }
+  .score-center {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 0;
+    padding-top: 7px;
+  }
+  .score-center strong {
+    font-family: var(--serif);
+    font-size: 68px;
+    line-height: .9;
+    letter-spacing: -.07em;
+    color: var(--forest);
+  }
+  .score-center span {
+    color: #8b9189;
+    font-family: var(--serif);
+    font-size: 18px;
+    margin-left: 2px;
+  }
+  .score-center em {
+    flex-basis: 100%;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 10px;
+    font-style: normal;
+    letter-spacing: .12em;
+    text-align: center;
+  }
+  .result-copy { position: relative; z-index: 1; }
+  .result-copy h1 {
+    margin: 12px 0 10px;
+    font-family: var(--serif);
+    font-size: clamp(30px, 4.4vw, 46px);
+    line-height: 1.08;
+    letter-spacing: -.045em;
+  }
+  .result-copy > p {
+    max-width: 620px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .result-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin: 24px 0 22px;
+  }
+  .result-stat {
+    min-width: 78px;
+    padding-right: 22px;
+    border-right: 1px solid var(--line-soft);
+  }
+  .result-stat:last-child { border-right: 0; padding-right: 0; }
+  .result-stat strong {
+    display: block;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: -.03em;
+  }
+  .result-stat span {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 10px;
+  }
+  .result-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .review-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 38px 2px 16px;
+  }
+  .review-head h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 29px;
+    letter-spacing: -.035em;
+  }
+  .review-head p {
+    margin: 7px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .filter-chip {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .filter-chip:hover { border-color: var(--forest); }
+  .filter-chip.active { background: var(--forest); border-color: var(--forest); color: #fffaf0; }
+  .review-list { display: grid; gap: 13px; }
+  .review-card {
+    padding: 24px 26px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--ok);
+    border-radius: 17px;
+    background: rgba(255,253,247,.9);
+  }
+  .review-card.bad { border-left-color: var(--bad); }
+  .review-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .review-num {
+    color: #a5a69d;
+    font-family: var(--serif);
+    font-size: 11px;
+    letter-spacing: .1em;
+    margin-right: 3px;
+  }
+  .review-verdict {
+    margin-left: auto;
+    padding: 4px 8px;
+    border-radius: 5px;
+    color: var(--ok);
+    background: var(--ok-soft);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+  .review-verdict.bad { color: var(--bad); background: var(--bad-soft); }
+  .review-card h3 {
+    margin: 0 0 16px;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.65;
+    letter-spacing: -.01em;
+  }
+  .review-options { display: grid; gap: 7px; }
+  .result-option {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: #5d665f;
+    font-size: 12px;
+    line-height: 1.6;
+    background: #faf8f2;
+  }
+  .result-option .letter {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #eee8db;
+    color: #83877e;
+    font-family: var(--serif);
+    font-size: 10px;
+  }
+  .result-option.correct {
+    color: var(--ok);
+    background: var(--ok-soft);
+    border-color: #bddfc8;
+  }
+  .result-option.correct .letter { background: var(--ok); color: white; }
+  .result-option.wrong {
+    color: var(--bad);
+    background: var(--bad-soft);
+    border-color: #ecc3bd;
+  }
+  .result-option.wrong .letter { background: var(--bad); color: white; }
+  .option-tag {
+    margin-left: auto;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(36, 118, 76, .10);
+    font-size: 9px;
+    white-space: nowrap;
+  }
+  .result-option.wrong .option-tag { background: rgba(181, 68, 56, .10); }
+  .review-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-soft);
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .review-foot strong { color: var(--ink); font-weight: 600; }
+  .review-foot strong.ok { color: var(--ok); }
+  .review-foot strong.bad { color: var(--bad); }
+  .answer-source {
+    margin-left: auto;
+    color: #a2a49b;
+    font-size: 9px;
+    letter-spacing: .03em;
+  }
+  .empty-review {
+    padding: 46px 26px;
+    border: 1px dashed var(--line);
+    border-radius: 18px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 34px;
+    padding: 0 2px;
+    color: #92968d;
+    font-size: 10px;
+    letter-spacing: .03em;
+  }
+  .footer span:last-child { text-align: right; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .rules-card { max-width: none; transform: none; }
+    .start-lower { grid-template-columns: 1fr; }
+    .quiz-layout { grid-template-columns: 1fr; }
+    .side-panel { position: static; order: 2; }
+    .question-card { min-height: auto; }
+    .result-hero { grid-template-columns: 150px 1fr; gap: 24px; }
+    .score-ring { width: 148px; height: 148px; }
+    .score-center strong { font-size: 56px; }
+  }
+
+  @media (min-width: 781px) and (max-width: 900px) {
+    .hero {
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr);
+      gap: 28px;
+      padding: 36px;
+    }
+    .hero h1 { font-size: clamp(44px, 5.5vw, 60px); }
+    .rules-card { padding: 22px; }
+    .big-number { font-size: 88px; }
+    .hero-facts { gap: 8px; }
+  }
+
+  @media (max-width: 620px) {
+    .shell { width: min(100% - 24px, 1180px); padding-top: 14px; }
+    .topbar { padding-bottom: 18px; }
+    .top-meta { display: none; }
+    .hero { padding: 26px 22px 28px; border-radius: 22px; }
+    .hero h1 { font-size: 44px; margin-top: 16px; }
+    .hero h1 em { white-space: normal; }
+    .hero-lead { font-size: 13px; }
+    .hero-facts { margin: 22px 0; }
+    .fact { padding: 7px 10px; }
+    .rules-card { padding: 22px; }
+    .big-number { font-size: 84px; }
+    .panel { padding: 20px; border-radius: 18px; }
+    .how-grid { grid-template-columns: 1fr; gap: 15px; }
+    .quiz-head { margin-top: 4px; }
+    .quiz-head h1 { font-size: 34px; }
+    .question-card { padding: 22px 18px; border-radius: 19px; }
+    .question-card h2 { font-size: 18px; margin-bottom: 20px; }
+    .question-top { margin-bottom: 20px; }
+    .option { padding: 12px 13px; gap: 11px; font-size: 13px; }
+    .option-letter { flex-basis: 26px; width: 26px; height: 26px; }
+    .question-nav .btn { min-width: 0; padding: 12px 14px; font-size: 12px; }
+    .side-panel { padding: 18px; border-radius: 19px; }
+    .result-hero { grid-template-columns: 1fr; text-align: left; padding: 24px 20px; }
+    .score-ring { width: 132px; height: 132px; padding: 8px; }
+    .score-ring::after { inset: 8px; }
+    .score-center strong { font-size: 50px; }
+    .result-stats { gap: 14px; }
+    .result-stat { padding-right: 14px; min-width: 64px; }
+    .result-actions .btn { flex: 1; }
+    .review-head { align-items: start; flex-direction: column; gap: 10px; }
+    .review-card { padding: 19px 16px; }
+    .review-foot { gap: 7px 12px; }
+    .answer-source { flex-basis: 100%; margin-left: 0; }
+    .footer { flex-direction: column; gap: 6px; }
+    .footer span:last-child { text-align: left; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="#" data-action="home" aria-label="回到首页">
+      <span class="brand-mark">DB</span>
+      <span class="brand-copy">
+        <strong>数据库刷题</strong>
+        <span>Database Practice · 2026</span>
+      </span>
+    </a>
+    <div class="top-meta"><span class="top-dot"></span><span>离线题库 · 自动判分</span></div>
+  </header>
+  <main id="app"></main>
+  <footer class="footer">
+    <span>数据库系统原理及应用 · 十二章测试选择题合集</span>
+    <span>随机 30 题 / 提交即出答案与得分</span>
+  </footer>
+</div>
+<script>
+/* 数据库系统原理及应用 · 十二次测试选择题题库（230 题） */
+window.QUESTION_BANK = [
+  {
+    "chapter": 1,
+    "number": 1,
+    "question": "以下哪一项是数据库（DB）的准确定义？",
+    "options": {
+      "A": "存储在计算机内的数据集合",
+      "B": "长期储存在计算机内、有组织的、可共享的大量数据的集合",
+      "C": "管理数据的软件系统",
+      "D": "由数据库、硬件和人员组成的系统"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c01q01"
+  },
+  {
+    "chapter": 1,
+    "number": 2,
+    "question": "数据库管理系统（DBMS）的主要功能不包括以下哪一项？",
+    "options": {
+      "A": "数据定义功能",
+      "B": "数据组织、存储和管理",
+      "C": "硬件故障修复",
+      "D": "数据库的事务管理和运行管理"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c01q02"
+  },
+  {
+    "chapter": 1,
+    "number": 3,
+    "question": "数据库系统（DBS）的构成不包括以下哪一项？",
+    "options": {
+      "A": "数据库（DB）",
+      "B": "数据库管理系统（DBMS）",
+      "C": "操作系统内核",
+      "D": "数据库管理员（DBA）"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c01q03"
+  },
+  {
+    "chapter": 1,
+    "number": 4,
+    "question": "数据管理技术发展的三个阶段，按时间顺序排列正确的是？",
+    "options": {
+      "A": "文件系统阶段、人工管理阶段、数据库系统阶段",
+      "B": "人工管理阶段、数据库系统阶段、文件系统阶段",
+      "C": "人工管理阶段、文件系统阶段、数据库系统阶段",
+      "D": "文件系统阶段、数据库系统阶段、人工管理阶段"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c01q04"
+  },
+  {
+    "chapter": 1,
+    "number": 5,
+    "question": "数据库系统阶段管理数据的特点不包括以下哪一项？",
+    "options": {
+      "A": "数据的整体结构化",
+      "B": "数据的共享性低，冗余度高",
+      "C": "数据的独立性强",
+      "D": "数据由DBMS统一管理和控制"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c01q05"
+  },
+  {
+    "chapter": 1,
+    "number": 6,
+    "question": "数据的“物理独立性”是指？",
+    "options": {
+      "A": "应用程序与数据库的逻辑结构相互独立",
+      "B": "应用程序与数据库中数据的物理存储相互独立",
+      "C": "数据模型与概念模型相互独立",
+      "D": "外模式与内模式相互独立"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c01q06"
+  },
+  {
+    "chapter": 1,
+    "number": 7,
+    "question": "数据模型是对现实世界数据特征的抽象，它应满足的要求不包括？",
+    "options": {
+      "A": "能比较真实地模拟现实世界",
+      "B": "必须用图形化表示",
+      "C": "容易为人所理解",
+      "D": "便于在计算机上实现"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c01q07"
+  },
+  {
+    "chapter": 1,
+    "number": 8,
+    "question": "在数据建模的两步抽象过程中，第一步是将现实世界抽象为？",
+    "options": {
+      "A": "机器世界",
+      "B": "信息世界（概念模型）",
+      "C": "物理模型",
+      "D": "逻辑模型"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c01q08"
+  },
+  {
+    "chapter": 1,
+    "number": 9,
+    "question": "用于信息世界建模，描述实体及实体间联系的概念模型是？",
+    "options": {
+      "A": "关系模型",
+      "B": "网状模型",
+      "C": "实体-联系模型（E-R模型）",
+      "D": "层次模型"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c01q09"
+  },
+  {
+    "chapter": 1,
+    "number": 10,
+    "question": "数据模型的三要素是？",
+    "options": {
+      "A": "数据、信息、知识",
+      "B": "实体、属性、联系",
+      "C": "数据结构、数据操作、数据的约束条件",
+      "D": "型、值、模式"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c01q10"
+  },
+  {
+    "chapter": 1,
+    "number": 11,
+    "question": "数据库系统中最早出现的数据模型是？",
+    "options": {
+      "A": "关系模型",
+      "B": "面向对象模型",
+      "C": "层次模型",
+      "D": "网状模型"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c01q11"
+  },
+  {
+    "chapter": 1,
+    "number": 12,
+    "question": "层次模型数据结构必须满足的条件是？",
+    "options": {
+      "A": "允许一个以上结点无双亲",
+      "B": "一个结点可以有多个双亲",
+      "C": "有且只有一个根结点，其他结点有且只有一个双亲",
+      "D": "结点间联系必须用二维表表示"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c01q12"
+  },
+  {
+    "chapter": 1,
+    "number": 13,
+    "question": "能够更为直接地描述现实世界中多对多联系，但结构复杂的数据模型是？",
+    "options": {
+      "A": "层次模型",
+      "B": "网状模型",
+      "C": "关系模型",
+      "D": "面向对象模型"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c01q13"
+  },
+  {
+    "chapter": 1,
+    "number": 14,
+    "question": "目前被广泛采用，建立在严格数学概念基础上，且存取路径对用户透明的数据模型是？",
+    "options": {
+      "A": "层次模型",
+      "B": "网状模型",
+      "C": "关系模型",
+      "D": "对象关系模型"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c01q14"
+  },
+  {
+    "chapter": 1,
+    "number": 15,
+    "question": "在关系模型中，对“关系”的最基本规范要求是？",
+    "options": {
+      "A": "关系必须有一个主键",
+      "B": "关系的每一个分量必须是不可分的数据项",
+      "C": "关系中的元组顺序不能改变",
+      "D": "关系中的属性名必须唯一"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c01q15"
+  },
+  {
+    "chapter": 1,
+    "number": 16,
+    "question": "数据库系统的三级模式结构中，描述全体数据的全局逻辑结构和特征的是？",
+    "options": {
+      "A": "模式",
+      "B": "外模式",
+      "C": "内模式",
+      "D": "存储模式"
+    },
+    "answer": "A",
+    "answerSource": "official",
+    "id": "c01q16"
+  },
+  {
+    "chapter": 1,
+    "number": 17,
+    "question": "数据库系统的三级模式结构中，描述用户局部数据逻辑结构的是？",
+    "options": {
+      "A": "模式",
+      "B": "外模式",
+      "C": "内模式",
+      "D": "概念模式"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c01q17"
+  },
+  {
+    "chapter": 1,
+    "number": 18,
+    "question": "数据库系统的三级模式结构中，描述数据物理结构和存储方式的是？",
+    "options": {
+      "A": "模式",
+      "B": "外模式",
+      "C": "内模式",
+      "D": "子模式"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c01q18"
+  },
+  {
+    "chapter": 1,
+    "number": 19,
+    "question": "保证数据库逻辑独立性的关键机制是？",
+    "options": {
+      "A": "模式/内模式映像",
+      "B": "外模式/模式映像",
+      "C": "应用程序接口",
+      "D": "数据字典"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c01q19"
+  },
+  {
+    "chapter": 1,
+    "number": 20,
+    "question": "在数据库系统的组成人员中，负责决定数据库存储结构、监控运行、进行安全性和完整性控制的是？",
+    "options": {
+      "A": "系统分析员",
+      "B": "应用程序员",
+      "C": "数据库管理员（DBA）",
+      "D": "最终用户"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c01q20"
+  },
+  {
+    "chapter": 2,
+    "number": 1,
+    "question": "关系模型的数据结构是？",
+    "options": {
+      "A": "树形结构",
+      "B": "网状结构",
+      "C": "二维表",
+      "D": "图结构"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c02q01"
+  },
+  {
+    "chapter": 2,
+    "number": 2,
+    "question": "提出关系数据模型的学者是？",
+    "options": {
+      "A": "比尔·盖茨",
+      "B": "E.F.Codd",
+      "C": "詹姆斯·格雷",
+      "D": "查尔斯·巴赫曼"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c02q02"
+  },
+  {
+    "chapter": 2,
+    "number": 3,
+    "question": "笛卡尔积的基数是指？",
+    "options": {
+      "A": "参与运算的域的个数",
+      "B": "所有域中元素个数的总和",
+      "C": "所有域的元素个数的乘积",
+      "D": "结果关系中元组的个数"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c02q03"
+  },
+  {
+    "chapter": 2,
+    "number": 4,
+    "question": "关系是笛卡尔积的？",
+    "options": {
+      "A": "超集",
+      "B": "子集",
+      "C": "全集",
+      "D": "补集"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c02q04"
+  },
+  {
+    "chapter": 2,
+    "number": 5,
+    "question": "在关系中，用于唯一标识一个元组的属性或属性组被称为？",
+    "options": {
+      "A": "外码",
+      "B": "域",
+      "C": "分量",
+      "D": "码"
+    },
+    "answer": "D",
+    "answerSource": "official",
+    "id": "c02q05"
+  },
+  {
+    "chapter": 2,
+    "number": 6,
+    "question": "若一个关系有多个候选码，则？",
+    "options": {
+      "A": "它们共同构成主码",
+      "B": "从中选定一个作为主码",
+      "C": "它们都是主属性",
+      "D": "它们都是非主属性"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c02q06"
+  },
+  {
+    "chapter": 2,
+    "number": 7,
+    "question": "关系模型中，基本关系的性质不包括？",
+    "options": {
+      "A": "列是同质的",
+      "B": "行的顺序无所谓",
+      "C": "分量可以取复合值",
+      "D": "任意两个元组不能完全相同"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c02q07"
+  },
+  {
+    "chapter": 2,
+    "number": 8,
+    "question": "关系模式是关系的？",
+    "options": {
+      "A": "值",
+      "B": "型",
+      "C": "实例",
+      "D": "状态"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c02q08"
+  },
+  {
+    "chapter": 2,
+    "number": 9,
+    "question": "关系模式的简记形式 R(A1, A2, ..., An) 中，R 代表？",
+    "options": {
+      "A": "属性名集合",
+      "B": "关系名",
+      "C": "域集合",
+      "D": "数据依赖集合"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c02q09"
+  },
+  {
+    "chapter": 2,
+    "number": 10,
+    "question": "实体完整性规则要求？",
+    "options": {
+      "A": "外码不能取空值",
+      "B": "主属性不能取空值",
+      "C": "所有属性都不能取空值",
+      "D": "非主属性不能取空值"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c02q10"
+  },
+  {
+    "chapter": 2,
+    "number": 11,
+    "question": "参照完整性规则是针对？",
+    "options": {
+      "A": "单个关系内部的约束",
+      "B": "关系与关系之间引用的约束",
+      "C": "用户自定义的约束",
+      "D": "域值的约束"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c02q11"
+  },
+  {
+    "chapter": 2,
+    "number": 12,
+    "question": "设F是关系R的外码，它与关系S的主码Ks相对应，则R中每个元组在F上的值？",
+    "options": {
+      "A": "必须等于S中某个元组的主码值",
+      "B": "必须取空值",
+      "C": "或者取空值，或者等于S中某个元组的主码值",
+      "D": "可以取任意值"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c02q12"
+  },
+  {
+    "chapter": 2,
+    "number": 13,
+    "question": "关系代数中，从行的角度进行运算的是？",
+    "options": {
+      "A": "投影",
+      "B": "选择",
+      "C": "除",
+      "D": "连接"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c02q13"
+  },
+  {
+    "chapter": 2,
+    "number": 14,
+    "question": "关系代数中，从列的角度进行运算的是？",
+    "options": {
+      "A": "选择",
+      "B": "投影",
+      "C": "并",
+      "D": "差"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c02q14"
+  },
+  {
+    "chapter": 2,
+    "number": 15,
+    "question": "从两个关系的笛卡尔积中选取属性间满足一定条件的元组，这种运算是？",
+    "options": {
+      "A": "选择",
+      "B": "投影",
+      "C": "连接",
+      "D": "除"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c02q15"
+  },
+  {
+    "chapter": 2,
+    "number": 16,
+    "question": "一种特殊的等值连接，它要求两个关系中进行比较的分量必须是相同的属性组，并且在结果中把重复的属性列去掉，这种运算是？",
+    "options": {
+      "A": "等值连接",
+      "B": "自然连接",
+      "C": "外连接",
+      "D": "笛卡尔积"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c02q16"
+  },
+  {
+    "chapter": 2,
+    "number": 17,
+    "question": "在自然连接中，被舍弃的元组称为？",
+    "options": {
+      "A": "冗余元组",
+      "B": "悬浮元组",
+      "C": "无效元组",
+      "D": "空元组"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c02q17"
+  },
+  {
+    "chapter": 2,
+    "number": 18,
+    "question": "如果把自然连接中舍弃的元组也保存在结果关系中，而在其他属性上填空值(Null)，这种连接叫做？",
+    "options": {
+      "A": "内连接",
+      "B": "等值连接",
+      "C": "外连接",
+      "D": "自然连接"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c02q18"
+  },
+  {
+    "chapter": 2,
+    "number": 19,
+    "question": "关系代数运算中，同时从行和列角度进行运算的是？",
+    "options": {
+      "A": "选择和投影",
+      "B": "连接和除",
+      "C": "并和差",
+      "D": "笛卡尔积"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c02q19"
+  },
+  {
+    "chapter": 2,
+    "number": 20,
+    "question": "在关系代数中，查询“至少选修了81001号课程和81003号课程的学生学号”这类问题，最适宜使用的运算是？",
+    "options": {
+      "A": "选择",
+      "B": "投影",
+      "C": "连接",
+      "D": "除"
+    },
+    "answer": "D",
+    "answerSource": "official",
+    "id": "c02q20"
+  },
+  {
+    "chapter": 3,
+    "number": 1,
+    "question": "SQL语言中，用于数据定义的语言是？",
+    "options": {
+      "A": "DDL",
+      "B": "DCL",
+      "C": "DML",
+      "D": "DQL"
+    },
+    "answer": "A",
+    "answerSource": "official",
+    "id": "c03q01"
+  },
+  {
+    "chapter": 3,
+    "number": 2,
+    "question": "在SQL中，用于删除基本表的语句是？",
+    "options": {
+      "A": "DELETE TABLE",
+      "B": "DROP TABLE",
+      "C": "REMOVE TABLE",
+      "D": "ALTER TABLE"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c03q02"
+  },
+  {
+    "chapter": 3,
+    "number": 3,
+    "question": "在CREATE TABLE语句中，用于定义主码约束的关键字是？",
+    "options": {
+      "A": "UNIQUE",
+      "B": "NOT NULL",
+      "C": "PRIMARY KEY",
+      "D": "FOREIGN KEY"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c03q03"
+  },
+  {
+    "chapter": 3,
+    "number": 4,
+    "question": "若要修改基本表的结构，例如增加或删除列，应使用的SQL语句是？",
+    "options": {
+      "A": "UPDATE TABLE",
+      "B": "MODIFY TABLE",
+      "C": "ALTER TABLE",
+      "D": "CHANGE TABLE"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c03q04"
+  },
+  {
+    "chapter": 3,
+    "number": 5,
+    "question": "在CREATE INDEX语句中，UNIQUE关键字的作用是？",
+    "options": {
+      "A": "创建聚簇索引",
+      "B": "确保索引的每一个值只对应唯一的数据记录",
+      "C": "加快查询速度",
+      "D": "删除重复记录"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c03q05"
+  },
+  {
+    "chapter": 3,
+    "number": 6,
+    "question": "SQL查询语句的基本结构是？",
+    "options": {
+      "A": "SELECT - FROM - WHERE",
+      "B": "SELECT - WHERE - FROM",
+      "C": "FROM - SELECT - WHERE",
+      "D": "WHERE - SELECT - FROM"
+    },
+    "answer": "A",
+    "answerSource": "official",
+    "id": "c03q06"
+  },
+  {
+    "chapter": 3,
+    "number": 7,
+    "question": "在SELECT语句中，用于消除查询结果中重复行的关键字是？",
+    "options": {
+      "A": "ALL",
+      "B": "DISTINCT",
+      "C": "UNIQUE",
+      "D": "GROUP BY"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c03q07"
+  },
+  {
+    "chapter": 3,
+    "number": 8,
+    "question": "在WHERE子句中，用于判断属性值是否为空值的正确表达式是？",
+    "options": {
+      "A": "属性 = NULL",
+      "B": "属性 == NULL",
+      "C": "属性 IS NULL",
+      "D": "属性 AS NULL"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c03q08"
+  },
+  {
+    "chapter": 3,
+    "number": 9,
+    "question": "在WHERE子句中，用于进行字符串模糊匹配的谓词是？",
+    "options": {
+      "A": "BETWEEN",
+      "B": "IN",
+      "C": "LIKE",
+      "D": "EXISTS"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c03q09"
+  },
+  {
+    "chapter": 3,
+    "number": 10,
+    "question": "在LIKE谓词的匹配串中，代表任意长度字符串的通配符是？",
+    "options": {
+      "A": "_",
+      "B": "%",
+      "C": "*",
+      "D": "?"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c03q10"
+  },
+  {
+    "chapter": 3,
+    "number": 11,
+    "question": "对查询结果进行分组的子句是？",
+    "options": {
+      "A": "ORDER BY",
+      "B": "GROUP BY",
+      "C": "HAVING",
+      "D": "DISTINCT"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c03q11"
+  },
+  {
+    "chapter": 3,
+    "number": 12,
+    "question": "在分组查询中，用于筛选满足条件的组的短语是？",
+    "options": {
+      "A": "WHERE",
+      "B": "HAVING",
+      "C": "CHECK",
+      "D": "ON"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c03q12"
+  },
+  {
+    "chapter": 3,
+    "number": 13,
+    "question": "以下哪个是SQL的聚集函数？",
+    "options": {
+      "A": "COUNT",
+      "B": "SUM",
+      "C": "AVG",
+      "D": "以上都是"
+    },
+    "answer": "D",
+    "answerSource": "official",
+    "id": "c03q13"
+  },
+  {
+    "chapter": 3,
+    "number": 14,
+    "question": "连接两个或多个表的查询称为？",
+    "options": {
+      "A": "嵌套查询",
+      "B": "连接查询",
+      "C": "集合查询",
+      "D": "单表查询"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c03q14"
+  },
+  {
+    "chapter": 3,
+    "number": 15,
+    "question": "一种特殊的等值连接，它会自动去除结果中重复的属性列，这种连接是？",
+    "options": {
+      "A": "等值连接",
+      "B": "自然连接",
+      "C": "外连接",
+      "D": "自身连接"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c03q15"
+  },
+  {
+    "chapter": 3,
+    "number": 16,
+    "question": "一个表与其自身进行的连接称为？",
+    "options": {
+      "A": "自然连接",
+      "B": "外连接",
+      "C": "自身连接",
+      "D": "复合连接"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c03q16"
+  },
+  {
+    "chapter": 3,
+    "number": 17,
+    "question": "左外连接（LEFT OUTER JOIN）会保留？",
+    "options": {
+      "A": "右边关系中的所有元组",
+      "B": "左边关系中的所有元组",
+      "C": "两边关系中满足连接条件的元组",
+      "D": "两边关系中的所有元组"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c03q17"
+  },
+  {
+    "chapter": 3,
+    "number": 18,
+    "question": "将一个查询块嵌套在另一个查询块的WHERE子句中的查询称为？",
+    "options": {
+      "A": "连接查询",
+      "B": "嵌套查询",
+      "C": "集合查询",
+      "D": "联合查询"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c03q18"
+  },
+  {
+    "chapter": 3,
+    "number": 19,
+    "question": "当子查询的查询条件依赖于父查询时，这种子查询称为？",
+    "options": {
+      "A": "不相关子查询",
+      "B": "相关子查询",
+      "C": "嵌套子查询",
+      "D": "多层子查询"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c03q19"
+  },
+  {
+    "chapter": 3,
+    "number": 20,
+    "question": "在SQL中，用于定义视图的语句是？",
+    "options": {
+      "A": "CREATE TABLE",
+      "B": "CREATE INDEX",
+      "C": "CREATE VIEW",
+      "D": "CREATE SCHEMA"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c03q20"
+  },
+  {
+    "chapter": 4,
+    "number": 1,
+    "question": "在常见的网络安全问题中，哪种问题占比最高？",
+    "options": {
+      "A": "SQL注入",
+      "B": "弱口令",
+      "C": "逻辑问题",
+      "D": "命令执行"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c04q01"
+  },
+  {
+    "chapter": 4,
+    "number": 2,
+    "question": "数据库安全性是指保护数据库以防止不合法使用所造成的什么后果？",
+    "options": {
+      "A": "数据丢失、损坏或性能下降",
+      "B": "数据泄露、篡改或破坏",
+      "C": "数据冗余、不一致或完整性受损",
+      "D": "数据访问缓慢、超时或连接失败"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c04q02"
+  },
+  {
+    "chapter": 4,
+    "number": 3,
+    "question": "以下哪项不属于数据库的主要不安全因素？",
+    "options": {
+      "A": "非授权用户对数据库的恶意存取和破坏",
+      "B": "数据库中重要或敏感的数据被泄露",
+      "C": "数据库管理系统（DBMS）软件存在Bug",
+      "D": "安全环境的脆弱性"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c04q03"
+  },
+  {
+    "chapter": 4,
+    "number": 4,
+    "question": "TCSEC/TDI标准，又称“紫皮书”，从四个方面描述安全性级别划分的指标，以下哪项不属于这四个方面？",
+    "options": {
+      "A": "安全策略",
+      "B": "责任",
+      "C": "性能",
+      "D": "保证"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c04q04"
+  },
+  {
+    "chapter": 4,
+    "number": 5,
+    "question": "在TCSEC/TDI安全级别划分中，哪一级别开始引入了强制存取控制（MAC）？",
+    "options": {
+      "A": "C1",
+      "B": "C2",
+      "C": "B1",
+      "D": "B2"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c04q05"
+  },
+  {
+    "chapter": 4,
+    "number": 6,
+    "question": "CC标准（通用准则）提出了表述信息技术安全性的结构，其中“安全保证要求”主要解决什么问题？",
+    "options": {
+      "A": "规范产品和系统的安全行为",
+      "B": "如何正确有效地实施安全功能",
+      "C": "定义用户权限和合法权限检查",
+      "D": "对数据进行加密存储和传输"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c04q06"
+  },
+  {
+    "chapter": 4,
+    "number": 7,
+    "question": "在数据库安全性控制模型中，通过身份鉴别和入侵检测共同实现的控制属于哪一类？",
+    "options": {
+      "A": "事前控制",
+      "B": "事中控制",
+      "C": "事后控制",
+      "D": "存储保护"
+    },
+    "answer": "A",
+    "answerSource": "official",
+    "id": "c04q07"
+  },
+  {
+    "chapter": 4,
+    "number": 8,
+    "question": "用户身份鉴别中，以下哪种方式安全性最高？",
+    "options": {
+      "A": "静态口令鉴别",
+      "B": "动态口令鉴别",
+      "C": "生物特征鉴别",
+      "D": "智能卡鉴别"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c04q08"
+  },
+  {
+    "chapter": 4,
+    "number": 9,
+    "question": "存取控制机制主要包括哪两部分？",
+    "options": {
+      "A": "用户身份鉴别和存取权限检查",
+      "B": "定义用户权限和合法权限检查",
+      "C": "自主存取控制和强制存取控制",
+      "D": "授权和收回权限"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c04q09"
+  },
+  {
+    "chapter": 4,
+    "number": 10,
+    "question": "关于自主存取控制（DAC），以下说法错误的是？",
+    "options": {
+      "A": "用户对不同的数据对象可以有不同的存取权限",
+      "B": "用户可以将自己拥有的存取权限转授给其他用户",
+      "C": "每一个数据对象都被标以一定的密级",
+      "D": "它属于C2级安全级别"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c04q10"
+  },
+  {
+    "chapter": 4,
+    "number": 11,
+    "question": "在SQL中，用于实现自主存取控制的两个核心语句是？",
+    "options": {
+      "A": "CREATE 和 DROP",
+      "B": "INSERT 和 DELETE",
+      "C": "GRANT 和 REVOKE",
+      "D": "SELECT 和 UPDATE"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c04q11"
+  },
+  {
+    "chapter": 4,
+    "number": 12,
+    "question": "执行 GRANT SELECT ON TABLE Student TO U1 WITH GRANT OPTION; 语句后，用户U1获得了什么权限？",
+    "options": {
+      "A": "仅能查询Student表",
+      "B": "能查询Student表，但不能将此权限授予他人",
+      "C": "能查询Student表，并且可以将此查询权限授予其他用户",
+      "D": "拥有对Student表的所有操作权限"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c04q12"
+  },
+  {
+    "chapter": 4,
+    "number": 13,
+    "question": "执行 REVOKE INSERT ON TABLE SC FROM U5 CASCADE; 语句时，使用 CASCADE 关键字的目的是什么？",
+    "options": {
+      "A": "仅收回U5的INSERT权限",
+      "B": "拒绝执行收回操作",
+      "C": "级联收回U5以及从U5处获得该权限的其他用户的INSERT权限",
+      "D": "将U5的权限转移给其他用户"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c04q13"
+  },
+  {
+    "chapter": 4,
+    "number": 14,
+    "question": "引入数据库角色（Role）的主要目的是什么？",
+    "options": {
+      "A": "提高数据库查询效率",
+      "B": "简化授权过程，便于权限管理",
+      "C": "实现强制存取控制",
+      "D": "加密存储用户密码"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c04q14"
+  },
+  {
+    "chapter": 4,
+    "number": 15,
+    "question": "在强制存取控制（MAC）中，关于“上读”规则的描述，正确的是？",
+    "options": {
+      "A": "主体的许可证级别小于或等于客体的密级时，才能读取",
+      "B": "主体的许可证级别大于或等于客体的密级时，才能读取",
+      "C": "主体的许可证级别必须等于客体的密级时，才能读取",
+      "D": "主体可以随时读取任何客体"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c04q15"
+  },
+  {
+    "chapter": 4,
+    "number": 16,
+    "question": "强制存取控制（MAC）的“下写”规则主要用于防止什么？",
+    "options": {
+      "A": "低级别用户读取高级别数据",
+      "B": "高级别用户向低级别数据写入，导致信息泄露",
+      "C": "用户非法修改数据结构",
+      "D": "用户越权访问其他用户的数据"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c04q16"
+  },
+  {
+    "chapter": 4,
+    "number": 17,
+    "question": "以下哪项技术主要用于防止敏感数据在显示给非授权用户时被直接窥探？",
+    "options": {
+      "A": "数据加密",
+      "B": "审计（Audit）",
+      "C": "动态数据脱敏",
+      "D": "推理控制"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c04q17"
+  },
+  {
+    "chapter": 4,
+    "number": 18,
+    "question": "在TCSEC/TDI安全标准中，哪一级别是“受控的存取保护”（Controlled Access Protection）级别，并首次引入了审计功能？",
+    "options": {
+      "A": "C1",
+      "B": "C2",
+      "C": "B1",
+      "D": "B2"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c04q18"
+  },
+  {
+    "chapter": 4,
+    "number": 19,
+    "question": "关于数据库审计（Audit），以下说法不正确的是？",
+    "options": {
+      "A": "审计功能会记录用户对数据库的所有操作，用于事后追踪和分析",
+      "B": "审计功能非常耗费时间和空间，因此DBA可以根据需要灵活开启或关闭",
+      "C": "审计日志可以被任何拥有DBA权限的用户修改或删除，以便于管理",
+      "D": "C2以上安全级别的DBMS必须具有审计功能"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c04q19"
+  },
+  {
+    "chapter": 4,
+    "number": 20,
+    "question": "在强制存取控制（MAC）中，DBMS为每个主体和客体都指派一个敏感度标记（Label）。对于主体而言，这个标记被称为？",
+    "options": {
+      "A": "密级",
+      "B": "许可证级别",
+      "C": "安全级别",
+      "D": "访问级别"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c04q20"
+  },
+  {
+    "chapter": 5,
+    "number": 1,
+    "question": "数据库完整性（Integrity）的核心目标是保证数据的什么特性？",
+    "options": {
+      "A": "安全性和保密性",
+      "B": "正确性和相容性",
+      "C": "一致性和并发性",
+      "D": "高效性和可靠性"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c05q01"
+  },
+  {
+    "chapter": 5,
+    "number": 2,
+    "question": "数据库完整性与数据库安全性的主要区别在于防范对象不同。完整性主要防范的是？",
+    "options": {
+      "A": "非法用户和非法操作",
+      "B": "不合语义的、不正确的数据",
+      "C": "数据的意外丢失和损坏",
+      "D": "网络攻击和病毒入侵"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c05q02"
+  },
+  {
+    "chapter": 5,
+    "number": 3,
+    "question": "关系数据库管理系统（RDBMS）为维护数据库完整性，不需要提供以下哪项功能？",
+    "options": {
+      "A": "提供定义完整性约束条件的机制",
+      "B": "提供完整性检查的方法",
+      "C": "提供违约处理措施",
+      "D": "提供数据加密和解密功能"
+    },
+    "answer": "D",
+    "answerSource": "official",
+    "id": "c05q03"
+  },
+  {
+    "chapter": 5,
+    "number": 4,
+    "question": "在SQL中，用于定义实体完整性的关键字是？",
+    "options": {
+      "A": "FOREIGN KEY",
+      "B": "PRIMARY KEY",
+      "C": "UNIQUE",
+      "D": "CHECK"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c05q04"
+  },
+  {
+    "chapter": 5,
+    "number": 5,
+    "question": "关于主码（Primary Key）的定义，以下说法正确的是？",
+    "options": {
+      "A": "单属性构成的码只能在列级定义",
+      "B": "多属性构成的码只能在列级定义",
+      "C": "单属性构成的码可以在列级或表级定义",
+      "D": "多属性构成的码可以在列级或表级定义"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c05q05"
+  },
+  {
+    "chapter": 5,
+    "number": 6,
+    "question": "在 CREATE TABLE 语句中，RDBMS如何高效地检查实体完整性中主码的唯一性？",
+    "options": {
+      "A": "对基本表进行全表扫描",
+      "B": "在主码上自动建立一个索引",
+      "C": "使用哈希算法进行快速查找",
+      "D": "维护一个独立的唯一性检查表"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c05q06"
+  },
+  {
+    "chapter": 5,
+    "number": 7,
+    "question": "在SQL中，用于定义参照完整性的关键字是？",
+    "options": {
+      "A": "PRIMARY KEY",
+      "B": "FOREIGN KEY",
+      "C": "REFERENCES",
+      "D": "CHECK"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c05q07"
+  },
+  {
+    "chapter": 5,
+    "number": 8,
+    "question": "在定义外码时，REFERENCES 短语的作用是？",
+    "options": {
+      "A": "定义本表的外码列",
+      "B": "指明外码参照哪个表的主码",
+      "C": "设置违约处理策略",
+      "D": "声明外码列不允许为空"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c05q08"
+  },
+  {
+    "chapter": 5,
+    "number": 9,
+    "question": "当删除被参照表（如 Student）中的元组时，若希望自动删除参照表（如 SC）中所有相关的元组，应使用哪种违约处理策略？",
+    "options": {
+      "A": "NO ACTION",
+      "B": "CASCADE",
+      "C": "SET NULL",
+      "D": "SET DEFAULT"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c05q09"
+  },
+  {
+    "chapter": 5,
+    "number": 10,
+    "question": "ON DELETE NO ACTION 策略的含义是？",
+    "options": {
+      "A": "级联删除参照表中的相关元组",
+      "B": "将参照表中的外码值设为空值",
+      "C": "拒绝执行删除操作",
+      "D": "将参照表中的外码值设为默认值"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c05q10"
+  },
+  {
+    "chapter": 5,
+    "number": 11,
+    "question": "用户定义的完整性是针对什么提出的约束条件？",
+    "options": {
+      "A": "所有关系数据库的通用要求",
+      "B": "某一具体应用的数据必须满足的语义要求",
+      "C": "实体和参照完整性的补充",
+      "D": "数据库管理员的管理要求"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c05q11"
+  },
+  {
+    "chapter": 5,
+    "number": 12,
+    "question": "在 CREATE TABLE 语句中，用于检查列值是否满足特定布尔表达式的短语是？",
+    "options": {
+      "A": "NOT NULL",
+      "B": "UNIQUE",
+      "C": "CHECK",
+      "D": "DEFAULT"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c05q12"
+  },
+  {
+    "chapter": 5,
+    "number": 13,
+    "question": "与属性上的约束条件相比，元组上的约束条件（CHECK）的主要优势是？",
+    "options": {
+      "A": "可以检查单个属性的取值范围",
+      "B": "可以检查属性值是否为空",
+      "C": "可以设置不同属性之间的取值相互约束条件",
+      "D": "可以定义主码和外码"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c05q13"
+  },
+  {
+    "chapter": 5,
+    "number": 14,
+    "question": "使用 CONSTRAINT <完整性约束条件名> 子句的主要目的是？",
+    "options": {
+      "A": "提高查询效率",
+      "B": "简化SQL语句的书写",
+      "C": "为完整性约束命名，便于后续修改或删除",
+      "D": "使约束条件在多个表之间共享"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c05q14"
+  },
+  {
+    "chapter": 5,
+    "number": 15,
+    "question": "若要修改表中已存在的完整性约束，通常的做法是？",
+    "options": {
+      "A": "使用 MODIFY CONSTRAINT 语句直接修改",
+      "B": "使用 ALTER TABLE ... DROP CONSTRAINT 删除旧约束，再 ADD CONSTRAINT 添加新约束",
+      "C": "使用 UPDATE CONSTRAINT 语句更新约束条件",
+      "D": "无法修改，只能删除表后重建"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c05q15"
+  },
+  {
+    "chapter": 5,
+    "number": 16,
+    "question": "触发器（Trigger）是一种由什么驱动的特殊过程？",
+    "options": {
+      "A": "用户调用",
+      "B": "系统定时",
+      "C": "事件",
+      "D": "事务提交"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c05q16"
+  },
+  {
+    "chapter": 5,
+    "number": 17,
+    "question": "在 CREATE TRIGGER 语法中，BEFORE 和 AFTER 关键字用于指定？",
+    "options": {
+      "A": "触发器的类型",
+      "B": "触发事件",
+      "C": "触发的时机",
+      "D": "触发条件"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c05q17"
+  },
+  {
+    "chapter": 5,
+    "number": 18,
+    "question": "FOR EACH ROW 和 FOR EACH STATEMENT 用于定义触发器的？",
+    "options": {
+      "A": "触发事件",
+      "B": "触发时机",
+      "C": "触发器类型",
+      "D": "触发动作体"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c05q18"
+  },
+  {
+    "chapter": 5,
+    "number": 19,
+    "question": "在行级触发器（FOR EACH ROW）的触发动作体中，可以使用哪两个特殊变量来引用更新前后的值？",
+    "options": {
+      "A": "NEW 和 OLD",
+      "B": "BEFORE 和 AFTER",
+      "C": "INSERTED 和 DELETED",
+      "D": "OLD_TABLE 和 NEW_TABLE"
+    },
+    "answer": "A",
+    "answerSource": "official",
+    "id": "c05q19"
+  },
+  {
+    "chapter": 5,
+    "number": 20,
+    "question": "删除一个已创建的触发器，应使用的SQL语句是？",
+    "options": {
+      "A": "DELETE TRIGGER",
+      "B": "DROP TRIGGER",
+      "C": "REMOVE TRIGGER",
+      "D": "ALTER TRIGGER ... DROP"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c05q20"
+  },
+  {
+    "chapter": 6,
+    "number": 1,
+    "question": "关系数据库规范化理论主要是为了解决关系数据库中存在的哪些问题？",
+    "options": {
+      "A": "提高查询速度和数据完整性",
+      "B": "插入异常、删除异常和数据冗余",
+      "C": "保证数据的安全性和保密性",
+      "D": "简化用户操作和系统维护"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c06q01"
+  },
+  {
+    "chapter": 6,
+    "number": 2,
+    "question": "在关系模式 R(U, F) 中，如果对于 U 的子集 X 和 Y，有 Y ⊆ X，则称函数依赖 X→Y 是什么类型的函数依赖？",
+    "options": {
+      "A": "非平凡函数依赖",
+      "B": "完全函数依赖",
+      "C": "平凡函数依赖",
+      "D": "传递函数依赖"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c06q02"
+  },
+  {
+    "chapter": 6,
+    "number": 3,
+    "question": "在关系模式 SC(Sno, Cno, Grade) 中，已知 (Sno, Cno) → Grade，且 Sno ↛ Grade，Cno ↛ Grade。那么 Grade 对码 (Sno, Cno) 的函数依赖类型是？",
+    "options": {
+      "A": "部分函数依赖",
+      "B": "完全函数依赖",
+      "C": "传递函数依赖",
+      "D": "平凡函数依赖"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c06q03"
+  },
+  {
+    "chapter": 6,
+    "number": 4,
+    "question": "若关系模式 R 中存在函数依赖 X→Y 和 Y→Z，且 Y ↛ X，则称 Z 对 X 的函数依赖为？",
+    "options": {
+      "A": "部分函数依赖",
+      "B": "完全函数依赖",
+      "C": "传递函数依赖",
+      "D": "多值依赖"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c06q04"
+  },
+  {
+    "chapter": 6,
+    "number": 5,
+    "question": "第二范式（2NF）是在第一范式（1NF）的基础上，消除了非主属性对码的哪种函数依赖？",
+    "options": {
+      "A": "传递函数依赖",
+      "B": "完全函数依赖",
+      "C": "部分函数依赖",
+      "D": "平凡函数依赖"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c06q05"
+  },
+  {
+    "chapter": 6,
+    "number": 6,
+    "question": "若关系模式 R∈3NF，则以下说法正确的是？",
+    "options": {
+      "A": "R 中一定不存在主属性对码的传递依赖",
+      "B": "R 中一定不存在非主属性对码的传递依赖",
+      "C": "R 必定属于 BCNF",
+      "D": "R 中所有属性都必须是主属性"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c06q06"
+  },
+  {
+    "chapter": 6,
+    "number": 7,
+    "question": "BCNF（Boyce-Codd Normal Form）要求关系模式中每一个决定因素都必须？",
+    "options": {
+      "A": "是非主属性",
+      "B": "是主属性",
+      "C": "包含候选码",
+      "D": "不包含候选码"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c06q07"
+  },
+  {
+    "chapter": 6,
+    "number": 8,
+    "question": "下列关于 3NF 和 BCNF 关系的描述，正确的是？",
+    "options": {
+      "A": "若 R∈3NF，则 R 必定 ∈ BCNF",
+      "B": "若 R∈BCNF，则 R 必定 ∈ 3NF",
+      "C": "3NF 和 BCNF 是等价的",
+      "D": "BCNF 允许存在主属性对码的部分依赖"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c06q08"
+  },
+  {
+    "chapter": 6,
+    "number": 9,
+    "question": "多值依赖 X→→Y 成立，意味着对于 X 的一个确定值，Y 有一组值与之对应，而这组值与 U-X-Y 中的属性值？",
+    "options": {
+      "A": "有关",
+      "B": "无关",
+      "C": "部分有关",
+      "D": "完全相等"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c06q09"
+  },
+  {
+    "chapter": 6,
+    "number": 10,
+    "question": "第四范式（4NF）是在 BCNF 的基础上，进一步消除了哪种数据依赖？",
+    "options": {
+      "A": "非平凡的函数依赖",
+      "B": "非平凡且非函数依赖的多值依赖",
+      "C": "平凡的多值依赖",
+      "D": "所有的多值依赖"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c06q10"
+  },
+  {
+    "chapter": 6,
+    "number": 11,
+    "question": "Armstrong 公理系统中的增广律（Augmentation Rule）是指？",
+    "options": {
+      "A": "若 X→Y，则 XZ→YZ",
+      "B": "若 X→Y，Y→Z，则 X→Z",
+      "C": "若 Y⊆X，则 X→Y",
+      "D": "若 X→Y，X→Z，则 X→YZ"
+    },
+    "answer": "A",
+    "answerSource": "official",
+    "id": "c06q11"
+  },
+  {
+    "chapter": 6,
+    "number": 12,
+    "question": "设 F 为属性集 U 上的一组函数依赖，X⊆U。X 关于 F 的闭包 XF+ 是指？",
+    "options": {
+      "A": "所有能函数依赖于 X 的属性集合",
+      "B": "所有 X 能函数确定的属性集合",
+      "C": "F 中所有函数依赖的右部属性集合",
+      "D": "U 中除了 X 以外的所有属性集合"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c06q12"
+  },
+  {
+    "chapter": 6,
+    "number": 13,
+    "question": "一个函数依赖集 F 被称为最小依赖集，其条件不包括？",
+    "options": {
+      "A": "F 中任一函数依赖的右部仅含有一个属性",
+      "B": "F 中不存在可以被其他依赖推导出的冗余函数依赖",
+      "C": "F 中任一函数依赖的左部不存在冗余属性",
+      "D": "F 中的函数依赖数量最少"
+    },
+    "answer": "D",
+    "answerSource": "official",
+    "id": "c06q13"
+  },
+  {
+    "chapter": 6,
+    "number": 14,
+    "question": "将一个关系模式 R 分解为 R1 和 R2，如果 R 中的每一个函数依赖都能由 R1 或 R2 中的函数依赖所逻辑蕴涵，则称该分解是？",
+    "options": {
+      "A": "无损连接分解",
+      "B": "保持函数依赖分解",
+      "C": "等价分解",
+      "D": "规范化分解"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c06q14"
+  },
+  {
+    "chapter": 6,
+    "number": 15,
+    "question": "关于规范化程度，以下说法正确的是？",
+    "options": {
+      "A": "规范化程度越高，数据库模式就越好",
+      "B": "规范化程度越高，查询效率一定越高",
+      "C": "过度规范化可能导致查询时需要频繁进行多表连接，影响性能",
+      "D": "所有数据库设计都必须达到 BCNF 或 4NF"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c06q15"
+  },
+  {
+    "chapter": 7,
+    "number": 1,
+    "question": "数据库设计的基本步骤中，哪个阶段独立于任何数据库管理系统（DBMS）？",
+    "options": {
+      "A": "需求分析和概念结构设计",
+      "B": "逻辑结构设计和物理结构设计",
+      "C": "数据库实施和运行维护",
+      "D": "概念结构设计和逻辑结构设计"
+    },
+    "answer": "A",
+    "answerSource": "official",
+    "id": "c07q01"
+  },
+  {
+    "chapter": 7,
+    "number": 2,
+    "question": "在数据库设计中，“三分技术，七分管理，十二分基础数据”的说法强调了什么的重要性？",
+    "options": {
+      "A": "技术和基础数据",
+      "B": "管理和基础数据",
+      "C": "技术和设计方法",
+      "D": "用户参与和系统测试"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c07q02"
+  },
+  {
+    "chapter": 7,
+    "number": 3,
+    "question": "需求分析阶段的主要成果是数据流图和什么？",
+    "options": {
+      "A": "E-R图",
+      "B": "关系模式",
+      "C": "数据字典",
+      "D": "系统配置参数"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c07q03"
+  },
+  {
+    "chapter": 7,
+    "number": 4,
+    "question": "在数据流图（DFD）中，用于表示系统之外的实体（如人、物或其他系统）的符号是？",
+    "options": {
+      "A": "圆形",
+      "B": "矩形",
+      "C": "双直线",
+      "D": "箭头"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c07q04"
+  },
+  {
+    "chapter": 7,
+    "number": 5,
+    "question": "数据字典中，用于描述“不可再分的数据单位”的条目是？",
+    "options": {
+      "A": "数据结构",
+      "B": "数据流",
+      "C": "数据项",
+      "D": "处理过程"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c07q05"
+  },
+  {
+    "chapter": 7,
+    "number": 6,
+    "question": "概念结构设计的核心任务是将用户需求抽象为哪种模型？",
+    "options": {
+      "A": "关系模型",
+      "B": "概念模型",
+      "C": "物理模型",
+      "D": "层次模型"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c07q06"
+  },
+  {
+    "chapter": 7,
+    "number": 7,
+    "question": "在E-R图中，用于表示实体之间联系的图形是？",
+    "options": {
+      "A": "矩形",
+      "B": "椭圆形",
+      "C": "菱形",
+      "D": "圆形"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c07q07"
+  },
+  {
+    "chapter": 7,
+    "number": 8,
+    "question": "在集成多个子系统的E-R图时，如果同一对象在一个局部应用中被当作实体，在另一个局部应用中被当作属性，这属于哪种冲突？",
+    "options": {
+      "A": "属性冲突",
+      "B": "命名冲突",
+      "C": "结构冲突",
+      "D": "联系冲突"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c07q08"
+  },
+  {
+    "chapter": 7,
+    "number": 9,
+    "question": "将E-R图转换为关系模型时，一个m:n（多对多）的联系应如何转换？",
+    "options": {
+      "A": "与任意一端实体对应的关系模式合并",
+      "B": "与n端实体对应的关系模式合并",
+      "C": "转换为一个独立的关系模式",
+      "D": "忽略该联系"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c07q09"
+  },
+  {
+    "chapter": 7,
+    "number": 10,
+    "question": "逻辑结构设计阶段，将E-R图转换为关系模型后，通常使用什么理论来优化数据模型？",
+    "options": {
+      "A": "数据流分析理论",
+      "B": "结构化分析理论",
+      "C": "规范化理论",
+      "D": "事务处理理论"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c07q10"
+  },
+  {
+    "chapter": 7,
+    "number": 11,
+    "question": "数据库物理设计的主要任务是为逻辑数据模型选择一个最适合应用环境的什么？",
+    "options": {
+      "A": "概念结构",
+      "B": "逻辑结构",
+      "C": "物理结构",
+      "D": "用户子模式"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c07q11"
+  },
+  {
+    "chapter": 7,
+    "number": 12,
+    "question": "在关系数据库中，为了提高某个属性的查询速度，将其上具有相同值的元组集中存放在连续的物理块，这种方法称为？",
+    "options": {
+      "A": "建立B+树索引",
+      "B": "建立Hash索引",
+      "C": "聚簇",
+      "D": "水平分解"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c07q12"
+  },
+  {
+    "chapter": 7,
+    "number": 13,
+    "question": "数据库实施阶段，在原有系统的一小部分数据输入数据库后，开始对数据库系统进行联合调试，这被称为？",
+    "options": {
+      "A": "数据载入",
+      "B": "应用程序调试",
+      "C": "数据库试运行",
+      "D": "性能测试"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c07q13"
+  },
+  {
+    "chapter": 7,
+    "number": 14,
+    "question": "数据库投入正式运行后，由数据库管理员（DBA）进行的经常性维护工作不包括以下哪项？",
+    "options": {
+      "A": "数据库的转储和恢复",
+      "B": "数据库的重组织与重构造",
+      "C": "编写新的应用程序模块",
+      "D": "数据库性能的监督、分析和改进"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c07q14"
+  },
+  {
+    "chapter": 7,
+    "number": 15,
+    "question": "当数据库运行一段时间后，由于记录的不断更新，导致数据库物理存储变坏、性能下降时，DBA应采取的措施是？",
+    "options": {
+      "A": "数据库重构",
+      "B": "数据库重组织",
+      "C": "修改系统配置参数",
+      "D": "重新进行需求分析"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c07q15"
+  },
+  {
+    "chapter": 8,
+    "number": 1,
+    "question": "SQL语言无法直接表达递归查询，例如查询\"数据库系统概论\"的所有间接先修课，这体现了SQL的哪种局限性？",
+    "options": {
+      "A": "无法对数据进行复杂操作",
+      "B": "无法表达递归等复杂操作",
+      "C": "无法自主设计业务处理逻辑",
+      "D": "无法进行交互式操作"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c08q01"
+  },
+  {
+    "chapter": 8,
+    "number": 2,
+    "question": "在PL/SQL块结构中，变量和游标的声明应放在哪个部分？",
+    "options": {
+      "A": "BEGIN部分",
+      "B": "EXCEPTION部分",
+      "C": "DECLARE部分",
+      "D": "END部分"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c08q02"
+  },
+  {
+    "chapter": 8,
+    "number": 3,
+    "question": "PL/SQL中常量的定义格式正确的是？",
+    "options": {
+      "A": "常量名 数据类型 := 常量表达式",
+      "B": "常量名 数据类型 CONSTANT := 常量表达式",
+      "C": "CONSTANT 常量名 数据类型 := 常量表达式",
+      "D": "常量名 CONSTANT 数据类型 := 常量表达式"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c08q03"
+  },
+  {
+    "chapter": 8,
+    "number": 4,
+    "question": "过程化SQL中，FOR-LOOP语句将count设置为循环下界bound1，检查它是否小于上界bound2。当指定REVERSE时，count的初始值是？",
+    "options": {
+      "A": "循环的下界bound1",
+      "B": "0",
+      "C": "循环的上界bound2",
+      "D": "bound1和bound2的中间值"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c08q04"
+  },
+  {
+    "chapter": 8,
+    "number": 5,
+    "question": "游标是系统为用户开设的一个数据缓冲区，用于存放SQL语句的执行结果。以下关于游标的说法正确的是？",
+    "options": {
+      "A": "声明游标时会立即执行SELECT语句",
+      "B": "打开游标时执行SELECT语句，指针指向第一条记录",
+      "C": "关闭游标后不能再被重新打开",
+      "D": "FETCH语句将游标指针向后移动一条记录"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c08q05"
+  },
+  {
+    "chapter": 8,
+    "number": 6,
+    "question": "游标使用完毕后执行CLOSE语句，关于关闭后的游标，下列说法正确的是？",
+    "options": {
+      "A": "游标被彻底销毁，不可再使用",
+      "B": "游标仍与查询结果集关联",
+      "C": "游标不再与原来的结果集联系，但可再次打开",
+      "D": "游标自动重新打开指向第一条记录"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c08q06"
+  },
+  {
+    "chapter": 8,
+    "number": 7,
+    "question": "创建存储过程时，参数模式缺省（未指定）时默认为哪种类型？",
+    "options": {
+      "A": "OUT",
+      "B": "INOUT",
+      "C": "IN",
+      "D": "RETURN"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c08q07"
+  },
+  {
+    "chapter": 8,
+    "number": 8,
+    "question": "以下关于输入输出参数（INOUT）的描述，正确的是？",
+    "options": {
+      "A": "调用时不需要传入参数值",
+      "B": "调用时只需指定参数值，不返回结果",
+      "C": "仅作为返回值返回",
+      "D": "调用时需要传入初始值，并返回操作后的最终值"
+    },
+    "answer": "D",
+    "answerSource": "official",
+    "id": "c08q08"
+  },
+  {
+    "chapter": 8,
+    "number": 9,
+    "question": "以下哪项不是存储过程的优点？",
+    "options": {
+      "A": "运行效率高",
+      "B": "降低了客户机和服务器之间的通信量",
+      "C": "可以直接修改数据库的物理存储结构",
+      "D": "方便实施企业规则"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c08q09"
+  },
+  {
+    "chapter": 8,
+    "number": 10,
+    "question": "存储函数与存储过程的主要区别是？",
+    "options": {
+      "A": "存储函数是临时性的，存储过程是持久性的",
+      "B": "存储函数必须指定返回的类型",
+      "C": "存储过程必须指定返回类型",
+      "D": "存储函数不能被其他程序调用"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c08q10"
+  },
+  {
+    "chapter": 8,
+    "number": 11,
+    "question": "JDBC的全称是？",
+    "options": {
+      "A": "Java Data Bridge Communication",
+      "B": "Java Database Connection",
+      "C": "Java Data Binding Component",
+      "D": "Java Database Bridge Converter"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c08q11"
+  },
+  {
+    "chapter": 8,
+    "number": 12,
+    "question": "JDBC API中，用于执行含参数的动态SQL语句的类是？",
+    "options": {
+      "A": "java.sql.Statement",
+      "B": "java.sql.CallableStatement",
+      "C": "java.sql.PreparedStatement",
+      "D": "java.sql.ResultSet"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c08q12"
+  },
+  {
+    "chapter": 8,
+    "number": 13,
+    "question": "JDBC应用系统的体系结构中，位于用户应用程序和数据源之间的是？",
+    "options": {
+      "A": "数据库驱动程序",
+      "B": "JDBC驱动程序管理器",
+      "C": "SQL编译器",
+      "D": "事务管理器"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c08q13"
+  },
+  {
+    "chapter": 8,
+    "number": 14,
+    "question": "使用JDBC操纵数据库的基本工作流程中，建立数据库连接的下一步操作是？",
+    "options": {
+      "A": "加载驱动程序",
+      "B": "释放资源",
+      "C": "执行SQL语句",
+      "D": "处理结果集"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c08q14"
+  },
+  {
+    "chapter": 8,
+    "number": 15,
+    "question": "以下哪个JDBC类用于检索查询结果集中的数据？",
+    "options": {
+      "A": "java.sql.Connection",
+      "B": "java.sql.Statement",
+      "C": "java.sql.DriverManager",
+      "D": "java.sql.ResultSet"
+    },
+    "answer": "D",
+    "answerSource": "official",
+    "id": "c08q15"
+  },
+  {
+    "chapter": 8,
+    "number": 16,
+    "question": "SQL与高级语言在数据处理方式上有本质区别，以下描述正确的是？",
+    "options": {
+      "A": "SQL是面向记录的，高级语言是面向集合的",
+      "B": "SQL和高级语言都是面向集合的",
+      "C": "SQL是面向集合的，高级语言是面向记录的",
+      "D": "SQL和高级语言都是面向记录的"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c08q16"
+  },
+  {
+    "chapter": 8,
+    "number": 17,
+    "question": "游标的主要作用是协调哪种不同处理方式之间的矛盾？",
+    "options": {
+      "A": "编译时处理和运行时处理",
+      "B": "SQL面向集合的处理和高级语言面向记录的处理",
+      "C": "静态SQL和动态SQL",
+      "D": "集中式和分布式数据库"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c08q17"
+  },
+  {
+    "chapter": 8,
+    "number": 18,
+    "question": "通过高级语言实现复杂数据库应用中，将SQL嵌入高级语言混合编程的方式称为？",
+    "options": {
+      "A": "动态链接库调用",
+      "B": "基于ODBC/JDBC的中间件方式",
+      "C": "嵌入式SQL",
+      "D": "存储过程方式"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c08q18"
+  },
+  {
+    "chapter": 8,
+    "number": 19,
+    "question": "执行存储过程使用的语句格式是？",
+    "options": {
+      "A": "EXECUTE PROCEDURE 过程名(参数)",
+      "B": "RUN PROCEDURE 过程名(参数)",
+      "C": "CALL PROCEDURE 过程名(参数)",
+      "D": "INVOKE PROCEDURE 过程名(参数)"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c08q19"
+  },
+  {
+    "chapter": 8,
+    "number": 20,
+    "question": "在PL/SQL中，WHILE-LOOP循环的特点是？",
+    "options": {
+      "A": "先执行循环体，再判断条件",
+      "B": "每次执行循环体之前先对条件进行求值",
+      "C": "循环至少执行一次",
+      "D": "通过FOR关键字控制循环次数"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c08q20"
+  },
+  {
+    "chapter": 9,
+    "number": 1,
+    "question": "下列数据库系统中，采用“整个数据库对应一个或若干个文件（段页式）”这一物理存储管理方式的是",
+    "options": {
+      "A": "PostgreSQL",
+      "B": "Kingbase ES",
+      "C": "SQLite",
+      "D": "Oracle"
+    },
+    "answer": "D",
+    "answerSource": "inferred",
+    "id": "c09q01"
+  },
+  {
+    "chapter": 9,
+    "number": 2,
+    "question": "数据库中磁盘存取的基本单元是",
+    "options": {
+      "A": "表空间",
+      "B": "数据块",
+      "C": "分区",
+      "D": "数据段"
+    },
+    "answer": "B",
+    "answerSource": "inferred",
+    "id": "c09q02"
+  },
+  {
+    "chapter": 9,
+    "number": 3,
+    "question": "在数据库的逻辑组织中，一个表空间在逻辑上由多个____组成",
+    "options": {
+      "A": "段",
+      "B": "数据块",
+      "C": "操作系统文件",
+      "D": "记录"
+    },
+    "answer": "A",
+    "answerSource": "inferred",
+    "id": "c09q03"
+  },
+  {
+    "chapter": 9,
+    "number": 4,
+    "question": "关于定长记录存储，下列说法正确的是",
+    "options": {
+      "A": "能够有效节省存储空间",
+      "B": "变长字段按实际长度存储",
+      "C": "能够快速定位记录及其属性的物理位置",
+      "D": "记录的增删改不方便"
+    },
+    "answer": "C",
+    "answerSource": "inferred",
+    "id": "c09q04"
+  },
+  {
+    "chapter": 9,
+    "number": 5,
+    "question": "变长记录存储中，将定长字段与变长字段分开存储在不同块中的方式，多用于",
+    "options": {
+      "A": "CHAR定长类型",
+      "B": "BLOB等大对象类型",
+      "C": "DATE日期类型",
+      "D": "INT整数类型"
+    },
+    "answer": "B",
+    "answerSource": "inferred",
+    "id": "c09q05"
+  },
+  {
+    "chapter": 9,
+    "number": 6,
+    "question": "变长记录存储的块组织中，元组在块中的存放方式是",
+    "options": {
+      "A": "从块首部依次存放",
+      "B": "随机存放",
+      "C": "首部+记录+空闲空间",
+      "D": "元组从块的尾部连续存放"
+    },
+    "answer": "D",
+    "answerSource": "inferred",
+    "id": "c09q06"
+  },
+  {
+    "chapter": 9,
+    "number": 7,
+    "question": "表中的一条记录可以存放在该表的任何块中、对存放位置没有顺序要求的存放方式是",
+    "options": {
+      "A": "堆存储",
+      "B": "顺序存储",
+      "C": "哈希存储",
+      "D": "多表聚簇存储"
+    },
+    "answer": "A",
+    "answerSource": "inferred",
+    "id": "c09q07"
+  },
+  {
+    "chapter": 9,
+    "number": 8,
+    "question": "顺序存储方式的主要劣势是",
+    "options": {
+      "A": "无法处理按排序属性的查询",
+      "B": "占用存储空间过大",
+      "C": "增、改时需移动已有记录以保持有序，维护代价较高",
+      "D": "不能在排序属性上建立索引"
+    },
+    "answer": "C",
+    "answerSource": "inferred",
+    "id": "c09q08"
+  },
+  {
+    "chapter": 9,
+    "number": 9,
+    "question": "多表聚簇存储的主要优势是",
+    "options": {
+      "A": "提高所有查询的效率",
+      "B": "减少表的存储空间",
+      "C": "使单个表的查询更快",
+      "D": "减少连接操作带来的开销"
+    },
+    "answer": "D",
+    "answerSource": "inferred",
+    "id": "c09q09"
+  },
+  {
+    "chapter": 9,
+    "number": 10,
+    "question": "哈希存储方式确定一条记录存放位置所依靠的是",
+    "options": {
+      "A": "B+树结构",
+      "B": "哈希函数计算出的哈希值",
+      "C": "块之间的顺序指针",
+      "D": "索引属性的排序"
+    },
+    "answer": "B",
+    "answerSource": "inferred",
+    "id": "c09q10"
+  },
+  {
+    "chapter": 9,
+    "number": 11,
+    "question": "关于索引带来的额外开销，下列不属于索引开销的是",
+    "options": {
+      "A": "存储索引的开销",
+      "B": "建立索引的开销",
+      "C": "提高查询处理效率",
+      "D": "维护索引的开销"
+    },
+    "answer": "C",
+    "answerSource": "inferred",
+    "id": "c09q11"
+  },
+  {
+    "chapter": 9,
+    "number": 12,
+    "question": "在顺序表的排序属性（组）上建立的索引，也称为主索引或",
+    "options": {
+      "A": "聚簇索引",
+      "B": "辅助索引",
+      "C": "位图索引",
+      "D": "哈希索引"
+    },
+    "answer": "A",
+    "answerSource": "inferred",
+    "id": "c09q12"
+  },
+  {
+    "chapter": 9,
+    "number": 13,
+    "question": "稀疏索引（Sparse Index）的特点是",
+    "options": {
+      "A": "每条记录都对应一个索引项",
+      "B": "索引项数量最多",
+      "C": "维护代价比稠密索引大",
+      "D": "基本表的每个物理存储块只对应一个索引项"
+    },
+    "answer": "D",
+    "answerSource": "inferred",
+    "id": "c09q13"
+  },
+  {
+    "chapter": 9,
+    "number": 14,
+    "question": "关于稠密索引与稀疏索引的比较，下列说法正确的是",
+    "options": {
+      "A": "稀疏索引的尺寸大于稠密索引",
+      "B": "稀疏索引的维护代价较小",
+      "C": "稠密索引是每个物理块对应一个索引项",
+      "D": "稀疏索引的索引项个数等于记录数"
+    },
+    "answer": "B",
+    "answerSource": "inferred",
+    "id": "c09q14"
+  },
+  {
+    "chapter": 9,
+    "number": 15,
+    "question": "关于辅助索引（Secondary Index），下列说法正确的是",
+    "options": {
+      "A": "它建立在表的排序属性上",
+      "B": "一个表最多只能建立一个辅助索引",
+      "C": "辅助索引必须是稠密索引",
+      "D": "辅助索引不能在不同属性上建立多个"
+    },
+    "answer": "C",
+    "answerSource": "inferred",
+    "id": "c09q15"
+  },
+  {
+    "chapter": 9,
+    "number": 16,
+    "question": "B+树索引的“秩（order）”是指",
+    "options": {
+      "A": "一个索引块最多能存放的指针个数",
+      "B": "B+树的层数",
+      "C": "叶结点的总个数:",
+      "D": "索引属性的个数"
+    },
+    "answer": "A",
+    "answerSource": "inferred",
+    "id": "c09q16"
+  },
+  {
+    "chapter": 9,
+    "number": 17,
+    "question": "关于B+树索引的查询，下列说法正确的是",
+    "options": {
+      "A": "只擅长范围查找",
+      "B": "按不同属性值查找时时间效率相差很大",
+      "C": "只能进行等值查找",
+      "D": "无论查询条件中的属性值是什么，查询效率都相似"
+    },
+    "answer": "D",
+    "answerSource": "inferred",
+    "id": "c09q17"
+  },
+  {
+    "chapter": 9,
+    "number": 18,
+    "question": "哈希索引最擅长处理的查询类型是",
+    "options": {
+      "A": "范围查找（BETWEEN...AND...）",
+      "B": "等值查找",
+      "C": "排序查找",
+      "D": "排序查找"
+    },
+    "answer": "B",
+    "answerSource": "inferred",
+    "id": "c09q18"
+  },
+  {
+    "chapter": 9,
+    "number": 19,
+    "question": "下列不属于哈希桶溢出主要原因的是",
+    "options": {
+      "A": "哈希桶数量不足",
+      "B": "属性存在偏斜，某些属性值过多",
+      "C": "哈希函数将索引均匀地映射到每个桶",
+      "D": "哈希函数设计不合理，无法均匀映射"
+    },
+    "answer": "C",
+    "answerSource": "inferred",
+    "id": "c09q19"
+  },
+  {
+    "chapter": 9,
+    "number": 20,
+    "question": "位图索引最适用于",
+    "options": {
+      "A": "基数小的属性列",
+      "B": "基数大的属性列",
+      "C": "所有类型的属性列",
+      "D": "只能用于主键属性"
+    },
+    "answer": "A",
+    "answerSource": "inferred",
+    "id": "c09q20"
+  },
+  {
+    "chapter": 10,
+    "number": 1,
+    "question": "查询处理（Query processing）的主要任务是",
+    "options": {
+      "A": "把用户提交的查询语句转换为高效的查询执行计划",
+      "B": "对数据库进行定期备份与恢复",
+      "C": "检查用户对数据的访问权限",
+      "D": "设计数据库的逻辑结构与物理结构"
+    },
+    "answer": "A",
+    "answerSource": "inferred",
+    "id": "c10q01"
+  },
+  {
+    "chapter": 10,
+    "number": 2,
+    "question": "代数优化又称为",
+    "options": {
+      "A": "物理优化",
+      "B": "逻辑优化",
+      "C": "存取路径优化",
+      "D": "索引优化"
+    },
+    "answer": "B",
+    "answerSource": "inferred",
+    "id": "c10q02"
+  },
+  {
+    "chapter": 10,
+    "number": 3,
+    "question": "物理优化主要是指",
+    "options": {
+      "A": "改变关系代数表达式的等价变换形式",
+      "B": "改变查询语句中操作的次序和组合",
+      "C": "选择高效合理的操作算法或存取路径，求得优化的查询计划",
+      "D": "把选择运算尽可能先做"
+    },
+    "answer": "C",
+    "answerSource": "inferred",
+    "id": "c10q03"
+  },
+  {
+    "chapter": 10,
+    "number": 4,
+    "question": "查询处理的正确步骤顺序是",
+    "options": {
+      "A": "查询检查→查询分析→查询优化→查询执行",
+      "B": "查询优化→查询分析→查询检查→查询执行",
+      "C": "查询分析→查询执行→查询检查→查询优化",
+      "D": "查询分析→查询检查→查询优化→查询执行"
+    },
+    "answer": "D",
+    "answerSource": "inferred",
+    "id": "c10q04"
+  },
+  {
+    "chapter": 10,
+    "number": 5,
+    "question": "全表扫描方法（Full Table Scan）最适用于",
+    "options": {
+      "A": "规模较小的表，或大表中选择率较高的情况",
+      "B": "选择率很低的大表",
+      "C": "选择列上建有B+树索引的表",
+      "D": "任何情况下都比索引扫描快"
+    },
+    "answer": "A",
+    "answerSource": "inferred",
+    "id": "c10q05"
+  },
+  {
+    "chapter": 10,
+    "number": 6,
+    "question": "关于索引扫描方法，下列说法正确的是",
+    "options": {
+      "A": "选择率较高时性能一定优于全表扫描",
+      "B": "当选择率较低时，性能优于全表扫描",
+      "C": "无需建立索引即可使用",
+      "D": "使用前必须先对表进行排序"
+    },
+    "answer": "B",
+    "answerSource": "inferred",
+    "id": "c10q06"
+  },
+  {
+    "chapter": 10,
+    "number": 7,
+    "question": "在查询处理中最常用且最耗时的操作之一是",
+    "options": {
+      "A": "投影操作",
+      "B": "选择操作",
+      "C": "连接操作",
+      "D": "并操作"
+    },
+    "answer": "C",
+    "answerSource": "inferred",
+    "id": "c10q07"
+  },
+  {
+    "chapter": 10,
+    "number": 8,
+    "question": "哈希连接（Hash Join）算法的划分阶段（building phase）处理的是",
+    "options": {
+      "A": "包含较多元组的表",
+      "B": "两个表同时",
+      "C": "已经排好序的表",
+      "D": "包含较少元组的较小表，把其元组按hash函数分散到hash表的桶中"
+    },
+    "answer": "D",
+    "answerSource": "inferred",
+    "id": "c10q08"
+  },
+  {
+    "chapter": 10,
+    "number": 9,
+    "question": "排序-合并连接算法中，若两个表原先无序，总执行时间需要加上",
+    "options": {
+      "A": "对两个表按连接属性排序的时间",
+      "B": "为两个表建立索引的时间",
+      "C": "哈希冲突的处理时间",
+      "D": "嵌套循环的扫描时间"
+    },
+    "answer": "A",
+    "answerSource": "inferred",
+    "id": "c10q09"
+  },
+  {
+    "chapter": 10,
+    "number": 10,
+    "question": "集中式数据库中查询的总代价一般表示为",
+    "options": {
+      "A": "I/O代价 + 通信代价",
+      "B": "I/O代价 + CPU代价 + 内存代价",
+      "C": "CPU代价 + 内存代价 + 通信代价",
+      "D": "I/O代价 + CPU代价"
+    },
+    "answer": "D",
+    "answerSource": "inferred",
+    "id": "c10q10"
+  },
+  {
+    "chapter": 10,
+    "number": 11,
+    "question": "“选择运算应尽可能先做”这一规则属于",
+    "options": {
+      "A": "物理优化中的代价估算规则",
+      "B": "基于索引选择的存取路径优化",
+      "C": "查询树启发式优化中最重要、最基本的一条规则",
+      "D": "连接操作的算法选择规则"
+    },
+    "answer": "C",
+    "answerSource": "inferred",
+    "id": "c10q11"
+  },
+  {
+    "chapter": 10,
+    "number": 12,
+    "question": "关系代数表达式的等价变换规则共有",
+    "options": {
+      "A": "5个",
+      "B": "8个",
+      "C": "9个",
+      "D": "11个"
+    },
+    "answer": "D",
+    "answerSource": "inferred",
+    "id": "c10q12"
+  },
+  {
+    "chapter": 10,
+    "number": 13,
+    "question": "代数优化的基本思想是",
+    "options": {
+      "A": "通过对关系代数表达式进行等价变换来提高查询效率",
+      "B": "为查询选择合适的索引类型",
+      "C": "在全表扫描与索引扫描之间做选择",
+      "D": "估算每个操作的执行代价"
+    },
+    "answer": "A",
+    "answerSource": "inferred",
+    "id": "c10q13"
+  },
+  {
+    "chapter": 10,
+    "number": 14,
+    "question": "在例10.3的实例分析中，情形三（先做选择再做连接）的执行代价约为情形一的",
+    "options": {
+      "A": "1/488",
+      "B": "1/10000（万分之一）",
+      "C": "1/20",
+      "D": "1/100"
+    },
+    "answer": "A",
+    "answerSource": "inferred",
+    "id": "c10q14"
+  },
+  {
+    "chapter": 10,
+    "number": 15,
+    "question": "对于使用AND连接的合取选择条件，若相关属性上建有组合索引，启发式规则优先采用",
+    "options": {
+      "A": "全表顺序扫描",
+      "B": "哈希连接",
+      "C": "组合索引扫描方法",
+      "D": "排序-合并连接"
+    },
+    "answer": "C",
+    "answerSource": "inferred",
+    "id": "c10q15"
+  },
+  {
+    "chapter": 10,
+    "number": 16,
+    "question": "连接操作的启发式规则中，如果两个表都已经按照连接属性排好序，应选用",
+    "options": {
+      "A": "嵌套循环算法",
+      "B": "索引连接算法",
+      "C": "哈希连接算法",
+      "D": "排序-合并算法"
+    },
+    "answer": "D",
+    "answerSource": "inferred",
+    "id": "c10q16"
+  },
+  {
+    "chapter": 10,
+    "number": 17,
+    "question": "嵌套循环连接中，为减少存取块数 Br+Br·Bs/(K-1)，应选择",
+    "options": {
+      "A": "占用块数(B)较少的表作为外表（外循环的表）",
+      "B": "占用块数较多的表作为外表",
+      "C": "任意一个表作为外表",
+      "D": "元组较长的表作为外表"
+    },
+    "answer": "A",
+    "answerSource": "inferred",
+    "id": "c10q17"
+  },
+  {
+    "chapter": 10,
+    "number": 18,
+    "question": "全表扫描算法中，若基本表大小为B块（非“码=值”条件），则代价cost约为",
+    "options": {
+      "A": "B/2",
+      "B": "B",
+      "C": "B+1",
+      "D": "2B"
+    },
+    "answer": "B",
+    "answerSource": "inferred",
+    "id": "c10q18"
+  },
+  {
+    "chapter": 10,
+    "number": 19,
+    "question": "“找出公共子表达式”属于",
+    "options": {
+      "A": "物理优化中的代价估算",
+      "B": "连接操作的算法选择",
+      "C": "查询树启发式优化的典型规则",
+      "D": "查询检查中的完整性检查"
+    },
+    "answer": "C",
+    "answerSource": "inferred",
+    "id": "c10q19"
+  },
+  {
+    "chapter": 10,
+    "number": 20,
+    "question": "关系系统查询优化的总目标是",
+    "options": {
+      "A": "减少数据库的物理存储空间",
+      "B": "提高数据库的安全性",
+      "C": "缩短数据库的备份与恢复时间",
+      "D": "选择有效策略，求得给定关系表达式的值，使查询代价最小"
+    },
+    "answer": "D",
+    "answerSource": "inferred",
+    "id": "c10q20"
+  },
+  {
+    "chapter": 11,
+    "number": 1,
+    "question": "事务是数据库（ ）。",
+    "options": {
+      "A": "最小逻辑单元",
+      "B": "重要参考单位",
+      "C": "恢复与并发控制的基本单位",
+      "D": "数据加密的主要手段"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c11q01"
+  },
+  {
+    "chapter": 11,
+    "number": 2,
+    "question": "在定义事务的三条主要语句中，用于事务异常终止、撤销已做修改的语句是（ ）。",
+    "options": {
+      "A": "ROLLBACK",
+      "B": "COMMIT",
+      "C": "SELECT",
+      "D": "GRANT"
+    },
+    "answer": "A",
+    "answerSource": "official",
+    "id": "c11q02"
+  },
+  {
+    "chapter": 11,
+    "number": 3,
+    "question": "事务的ACID特性中，“事务一旦提交，其对数据库中数据的改变就是永久性的”指的是（ ）。",
+    "options": {
+      "A": "原子性",
+      "B": "持久性",
+      "C": "隔离性",
+      "D": "一致性"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c11q03"
+  },
+  {
+    "chapter": 11,
+    "number": 4,
+    "question": "造成系统停止运转、使系统要重新启动，也称为“软故障”的是（ ）。",
+    "options": {
+      "A": "介质故障",
+      "B": "硬故障",
+      "C": "事务故障",
+      "D": "系统故障"
+    },
+    "answer": "D",
+    "answerSource": "official",
+    "id": "c11q04"
+  },
+  {
+    "chapter": 11,
+    "number": 5,
+    "question": "下列故障中，发生可能性小但破坏性最大的是（ ）。",
+    "options": {
+      "A": "事务内部故障",
+      "B": "系统故障",
+      "C": "介质故障",
+      "D": "操作员查询失误"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c11q05"
+  },
+  {
+    "chapter": 11,
+    "number": 6,
+    "question": "数据库恢复所依据的基本原理是（ ）。",
+    "options": {
+      "A": "冗余",
+      "B": "加密",
+      "C": "压缩",
+      "D": "建立索引"
+    },
+    "answer": "A",
+    "answerSource": "official",
+    "id": "c11q06"
+  },
+  {
+    "chapter": 11,
+    "number": 7,
+    "question": "建立冗余数据、实现数据库恢复最常用的两种技术是（ ）。",
+    "options": {
+      "A": "数据加密与解密",
+      "B": "建立聚簇索引",
+      "C": "数据压缩存储",
+      "D": "数据转储与登记日志文件"
+    },
+    "answer": "D",
+    "answerSource": "official",
+    "id": "c11q07"
+  },
+  {
+    "chapter": 11,
+    "number": 8,
+    "question": "转储操作与用户事务并发进行、转储期间允许对数据库进行存取或修改的方式是（ ）。",
+    "options": {
+      "A": "静态转储",
+      "B": "动态转储",
+      "C": "海量转储",
+      "D": "检查点转储"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c11q08"
+  },
+  {
+    "chapter": 11,
+    "number": 9,
+    "question": "当数据库很大、事务处理又十分频繁时，更实用有效的转储方式是（ ）。",
+    "options": {
+      "A": "增量转储",
+      "B": "海量转储",
+      "C": "静态转储",
+      "D": "强制转储"
+    },
+    "answer": "A",
+    "answerSource": "official",
+    "id": "c11q09"
+  },
+  {
+    "chapter": 11,
+    "number": 10,
+    "question": "为保证数据库可恢复，登记日志文件必须遵循的原则是（ ）。",
+    "options": {
+      "A": "先写数据库、后写日志文件",
+      "B": "登记次序可随机排列",
+      "C": "必须先写日志文件、后写数据库",
+      "D": "只需登记查询操作"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c11q10"
+  },
+  {
+    "chapter": 11,
+    "number": 11,
+    "question": "事务故障（事务未达正常终点即被终止）的恢复操作是（ ）。",
+    "options": {
+      "A": "重做(REDO)该事务",
+      "B": "重装数据库后备副本",
+      "C": "由DBA手工干预",
+      "D": "撤销(UNDO)该事务已对数据库的修改"
+    },
+    "answer": "D",
+    "answerSource": "official",
+    "id": "c11q11"
+  },
+  {
+    "chapter": 11,
+    "number": 12,
+    "question": "系统故障的恢复策略是（ ）。",
+    "options": {
+      "A": "只撤销未完成的事务",
+      "B": "撤销未完成事务并重做已完成事务",
+      "C": "只重做已完成的事务",
+      "D": "重装后备副本即可"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c11q12"
+  },
+  {
+    "chapter": 11,
+    "number": 13,
+    "question": "介质故障的恢复通常需要谁来介入操作？",
+    "options": {
+      "A": "数据库管理员DBA",
+      "B": "应用程序员",
+      "C": "终端用户",
+      "D": "网络管理员"
+    },
+    "answer": "A",
+    "answerSource": "official",
+    "id": "c11q13"
+  },
+  {
+    "chapter": 11,
+    "number": 14,
+    "question": "引入“具有检查点的恢复技术”主要是为了（ ）。",
+    "options": {
+      "A": "增加数据冗余备份",
+      "B": "对日志文件加密",
+      "C": "减少恢复时搜索整个日志的时间、改善恢复效率",
+      "D": "完全取代数据转储"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c11q14"
+  },
+  {
+    "chapter": 11,
+    "number": 15,
+    "question": "检查点记录中包含的内容是（ ）。",
+    "options": {
+      "A": "各事务的SQL语句原文",
+      "B": "数据库的全部数据",
+      "C": "故障发生的确切时间",
+      "D": "建立检查点时刻所有正在执行的事务清单及其最近日志记录地址"
+    },
+    "answer": "D",
+    "answerSource": "official",
+    "id": "c11q15"
+  },
+  {
+    "chapter": 11,
+    "number": 16,
+    "question": "重新开始文件的作用是记录（ ）。",
+    "options": {
+      "A": "每个事务的开始标记",
+      "B": "各个检查点记录在日志文件中的地址",
+      "C": "数据库后备副本存放位置",
+      "D": "所有用户的操作记录"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c11q16"
+  },
+  {
+    "chapter": 11,
+    "number": 17,
+    "question": "数据库镜像(Mirror)技术主要用于解决哪类故障、提高数据库的可用性？",
+    "options": {
+      "A": "事务内部故障",
+      "B": "系统故障",
+      "C": "介质故障",
+      "D": "语法错误"
+    },
+    "answer": "C",
+    "answerSource": "official",
+    "id": "c11q17"
+  },
+  {
+    "chapter": 11,
+    "number": 18,
+    "question": "由于频繁复制数据会降低系统运行效率，实际应用中数据库镜像通常只对（ ）进行镜像。",
+    "options": {
+      "A": "关键数据和日志文件",
+      "B": "整个数据库的所有数据",
+      "C": "操作系统文件",
+      "D": "应用程序源代码"
+    },
+    "answer": "A",
+    "answerSource": "official",
+    "id": "c11q18"
+  },
+  {
+    "chapter": 11,
+    "number": 19,
+    "question": "某日志中T1在检查点之前已提交，若系统故障发生在检查点之后，对T1的恢复处理是（ ）。",
+    "options": {
+      "A": "重做(REDO)",
+      "B": "撤销(UNDO)",
+      "C": "重做并撤销",
+      "D": "不必执行重做(不操作)"
+    },
+    "answer": "D",
+    "answerSource": "official",
+    "id": "c11q19"
+  },
+  {
+    "chapter": 11,
+    "number": 20,
+    "question": "破坏事务ACID特性的因素包括：①多事务并行交叉执行；②事务运行过程中被强行停止。（ ）。",
+    "options": {
+      "A": "只有①",
+      "B": "①和②",
+      "C": "只有②",
+      "D": "①和②都不是"
+    },
+    "answer": "B",
+    "answerSource": "official",
+    "id": "c11q20"
+  },
+  {
+    "chapter": 12,
+    "number": 1,
+    "question": "数据库系统中，并发控制的基本单位是（ ）.",
+    "options": {
+      "A": "数据项",
+      "B": "记录",
+      "C": "事务",
+      "D": "字段"
+    },
+    "answer": "C",
+    "answerSource": "inferred",
+    "id": "c12q01"
+  },
+  {
+    "chapter": 12,
+    "number": 2,
+    "question": "下列关于并发操作与数据不一致性的说法，正确的是（ ）.",
+    "options": {
+      "A": "两个事务的读-读操作不会导致数据不一致",
+      "B": "任何并发操作都会破坏一致性",
+      "C": "并发执行一定比串行执行结果差",
+      "D": "只要加锁就一定能避免死锁"
+    },
+    "answer": "A",
+    "answerSource": "inferred",
+    "id": "c12q02"
+  },
+  {
+    "chapter": 12,
+    "number": 3,
+    "question": "两个事务读入同一数据并修改，后提交事务的结果破坏了先提交事务的结果，这种数据不一致性称为（ ）.",
+    "options": {
+      "A": "不可重复读",
+      "B": "丢失修改",
+      "C": "读“脏”数据",
+      "D": "幻读"
+    },
+    "answer": "B",
+    "answerSource": "inferred",
+    "id": "c12q03"
+  },
+  {
+    "chapter": 12,
+    "number": 4,
+    "question": "事务T1读取数据后，事务T2执行更新操作，使T1无法再现前一次读取结果，这称为（ ）.",
+    "options": {
+      "A": "丢失修改",
+      "B": "读“脏”数据",
+      "C": "幻读",
+      "D": "不可重复读"
+    },
+    "answer": "D",
+    "answerSource": "inferred",
+    "id": "c12q04"
+  },
+  {
+    "chapter": 12,
+    "number": 5,
+    "question": "事务T1修改某数据写回磁盘后，T2读取同一数据，随后T1被撤销并恢复原值，T2读到的数据称为（ ）.",
+    "options": {
+      "A": "“脏”数据",
+      "B": "不可重复读",
+      "C": "丢失修改",
+      "D": "已提交数据"
+    },
+    "answer": "A",
+    "answerSource": "inferred",
+    "id": "c12q05"
+  },
+  {
+    "chapter": 12,
+    "number": 6,
+    "question": "SQL标准给出的四类事务隔离级别由低到高排列正确的是（ ）.",
+    "options": {
+      "A": "读已提交、读未提交、可重复读、可串行化",
+      "B": "可重复读、读未提交、读已提交、可串行化",
+      "C": "读未提交、读已提交、可重复读、可串行化",
+      "D": "读未提交、可重复读、读已提交、可串行化"
+    },
+    "answer": "C",
+    "answerSource": "inferred",
+    "id": "c12q06"
+  },
+  {
+    "chapter": 12,
+    "number": 7,
+    "question": "只允许一个事务读取其他事务已提交数据、能有效避免脏读但不能保证可重复读和不幻读的隔离级别是（ ）.",
+    "options": {
+      "A": "读未提交",
+      "B": "读已提交",
+      "C": "可重复读",
+      "D": "可串行化"
+    },
+    "answer": "B",
+    "answerSource": "inferred",
+    "id": "c12q07"
+  },
+  {
+    "chapter": 12,
+    "number": 8,
+    "question": "目前MySQL默认的事务隔离级别是（ ）.",
+    "options": {
+      "A": "读未提交",
+      "B": "读已提交",
+      "C": "可串行化",
+      "D": "可重复读"
+    },
+    "answer": "D",
+    "answerSource": "inferred",
+    "id": "c12q08"
+  },
+  {
+    "chapter": 12,
+    "number": 9,
+    "question": "若要求事务执行顺序可串行化，从而避免丢失修改、脏读、不可重复读和幻读，应选择的最高隔离级别是（ ）.",
+    "options": {
+      "A": "可串行化",
+      "B": "可重复读",
+      "C": "读已提交",
+      "D": "读未提交"
+    },
+    "answer": "A",
+    "answerSource": "inferred",
+    "id": "c12q09"
+  },
+  {
+    "chapter": 12,
+    "number": 10,
+    "question": "若事务T对数据对象A加上了排他锁(X锁)，则（ ）.",
+    "options": {
+      "A": "其他事务仍可对A加S锁",
+      "B": "其他事务只能读A不能改A",
+      "C": "只允许T读取和修改A，其他事务不能再对A加任何锁，直到T释放",
+      "D": "T只能读A不能改A"
+    },
+    "answer": "C",
+    "answerSource": "inferred",
+    "id": "c12q10"
+  },
+  {
+    "chapter": 12,
+    "number": 11,
+    "question": "事务T对数据对象A加共享锁(S锁)后，其他事务（ ）.",
+    "options": {
+      "A": "可以读取和修改A",
+      "B": "可以再对A加X锁",
+      "C": "不能再对A加任何锁",
+      "D": "只能再对A加S锁，不能加X锁，直到T释放S锁"
+    },
+    "answer": "D",
+    "answerSource": "inferred",
+    "id": "c12q11"
+  },
+  {
+    "chapter": 12,
+    "number": 12,
+    "question": "一级封锁协议规定事务修改数据前必须加X锁直到事务结束，它能够（ ）.",
+    "options": {
+      "A": "防止丢失修改，并保证事务可恢复",
+      "B": "防止脏读",
+      "C": "保证可重复读",
+      "D": "同时防止脏读和不可重复读"
+    },
+    "answer": "A",
+    "answerSource": "inferred",
+    "id": "c12q12"
+  },
+  {
+    "chapter": 12,
+    "number": 13,
+    "question": "在一级封锁协议基础上，增加“读数据前先加S锁、读完即可释放”，构成的二级封锁协议可以防止（ ）.",
+    "options": {
+      "A": "仅丢失修改",
+      "B": "丢失修改和不可重复读",
+      "C": "全部三类不一致性",
+      "D": "丢失修改和脏读"
+    },
+    "answer": "D",
+    "answerSource": "inferred",
+    "id": "c12q13"
+  },
+  {
+    "chapter": 12,
+    "number": 14,
+    "question": "三级封锁协议相比二级的区别在于读数据的S锁保留到事务结束，因而可以防止（ ）.",
+    "options": {
+      "A": "仅脏读",
+      "B": "仅不可重复读",
+      "C": "丢失修改、脏读和不可重复读",
+      "D": "幻读和一切异常"
+    },
+    "answer": "C",
+    "answerSource": "inferred",
+    "id": "c12q14"
+  },
+  {
+    "chapter": 12,
+    "number": 15,
+    "question": "事务T2请求封锁数据R时排队等待，但系统总先批准后到的请求，导致T2可能永远等待，这种现象及解决方案是（ ）.",
+    "options": {
+      "A": "死锁；用等待图法解除",
+      "B": "活锁；采用先来先服务策略",
+      "C": "脏读；提高隔离级别",
+      "D": "冲突；改用两段锁协议"
+    },
+    "answer": "B",
+    "answerSource": "inferred",
+    "id": "c12q15"
+  },
+  {
+    "chapter": 12,
+    "number": 16,
+    "question": "DBMS普遍采用的诊断死锁方法中，通过周期性生成事务等待图、检测是否存在回路来判断死锁的是（ ）.",
+    "options": {
+      "A": "超时法",
+      "B": "等待图法",
+      "C": "一次封锁法",
+      "D": "顺序封锁法"
+    },
+    "answer": "B",
+    "answerSource": "inferred",
+    "id": "c12q16"
+  },
+  {
+    "chapter": 12,
+    "number": 17,
+    "question": "多个事务的并发执行结果与按某一次序串行执行这些事务的结果相同，这种调度称为（ ）.",
+    "options": {
+      "A": "可串行化调度",
+      "B": "串行调度",
+      "C": "冲突调度",
+      "D": "公平调度"
+    },
+    "answer": "A",
+    "answerSource": "inferred",
+    "id": "c12q17"
+  },
+  {
+    "chapter": 12,
+    "number": 18,
+    "question": "下列操作组合中属于“冲突操作”的是（ ）.",
+    "options": {
+      "A": "同一事务对同一数据的读读",
+      "B": "不同事务对不同数据的操作",
+      "C": "不同事务对同一数据的读写或写写",
+      "D": "事务内部的两条读语句"
+    },
+    "answer": "C",
+    "answerSource": "inferred",
+    "id": "c12q18"
+  },
+  {
+    "chapter": 12,
+    "number": 19,
+    "question": "关于两段锁协议(2PL)，下列说法正确的是（ ）.",
+    "options": {
+      "A": "遵守2PL就一定不会发生死锁",
+      "B": "2PL要求事务一次给所有数据加锁",
+      "C": "收缩阶段仍可继续申请新锁",
+      "D": "遵守2PL的所有事务，其任何并发调度都是可串行化的"
+    },
+    "answer": "D",
+    "answerSource": "inferred",
+    "id": "c12q19"
+  },
+  {
+    "chapter": 12,
+    "number": 20,
+    "question": "关于封锁粒度，下列说法正确的是（ ）.",
+    "options": {
+      "A": "粒度越大并发度越高",
+      "B": "粒度越大能封锁的数据单元越少、并发度越小、系统开销也越小",
+      "C": "粒度越小系统开销越小",
+      "D": "意向锁会降低加锁检查效率"
+    },
+    "answer": "B",
+    "answerSource": "inferred",
+    "id": "c12q20"
+  }
+];
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const BANK = Array.isArray(window.QUESTION_BANK) ? window.QUESTION_BANK : [];
+  const app = document.getElementById("app");
+  const SESSION_KEY = "db_practice_session_v1";
+  const HISTORY_KEY = "db_practice_history_v1";
+  const PER_ROUND = 30;
+
+  const esc = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+  }[ch]));
+
+  function emptyState() {
+    return { view: "start", order: [], answers: {}, current: 0, startedAt: 0, submittedAt: 0, filterWrong: false };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return emptyState();
+      const saved = JSON.parse(raw);
+      if (!saved || !Array.isArray(saved.order)) return emptyState();
+      if (saved.view !== "start" && saved.order.length !== PER_ROUND) return emptyState();
+      if (!saved.order.every(i => Number.isInteger(i) && i >= 0 && i < BANK.length)) return emptyState();
+      if (!saved.answers || typeof saved.answers !== "object") saved.answers = {};
+      saved.current = Math.max(0, Math.min(PER_ROUND - 1, Number(saved.current) || 0));
+      saved.filterWrong = Boolean(saved.filterWrong);
+      return saved;
+    } catch (_) {
+      return emptyState();
+    }
+  }
+
+  let state = loadState();
+
+  function save() {
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  function getHistory() {
+    try {
+      const raw = localStorage.getItem(HISTORY_KEY);
+      const list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list.filter(x => x && Number.isFinite(x.score)) : [];
+    } catch (_) { return []; }
+  }
+
+  function addHistory(entry) {
+    try {
+      const list = getHistory();
+      list.push(entry);
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(-12)));
+    } catch (_) {}
+  }
+
+  function shuffle(list) {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+  }
+
+  function startRound() {
+    const order = shuffle([...BANK.keys()]).slice(0, PER_ROUND);
+    state = { view: "quiz", order, answers: {}, current: 0, startedAt: Date.now(), submittedAt: 0, filterWrong: false };
+    save();
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function goHome() {
+    state.view = "start";
+    save();
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function scoreInfo() {
+    let correct = 0, wrong = 0, unanswered = 0;
+    for (const index of state.order) {
+      const q = BANK[index];
+      const chosen = state.answers[q.id];
+      if (!chosen) unanswered++;
+      else if (chosen === q.answer) correct++;
+      else wrong++;
+    }
+    const total = state.order.length || PER_ROUND;
+    return { correct, wrong, unanswered, total, percent: total ? Math.round(correct / total * 100) : 0 };
+  }
+
+  function answeredCount() {
+    return state.order.reduce((n, index) => n + (state.answers[BANK[index].id] ? 1 : 0), 0);
+  }
+
+  function durationText(ms) {
+    const seconds = Math.max(0, Math.round(ms / 1000));
+    const m = Math.floor(seconds / 60), s = seconds % 60;
+    return m > 0 ? m + " 分 " + s + " 秒" : s + " 秒";
+  }
+
+  function formatDate(ts) {
+    try {
+      return new Intl.DateTimeFormat("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(ts));
+    } catch (_) {
+      return new Date(ts).toLocaleString();
+    }
+  }
+
+  function chapterCount(chapter) {
+    return BANK.filter(q => q.chapter === chapter).length;
+  }
+
+  function render() {
+    if (!BANK.length) {
+      app.innerHTML = '<div class="panel"><h2>题库加载失败</h2><p>请确认 questions.js 与 index.html 位于同一文件夹。</p></div>';
+      return;
+    }
+    if (state.view === "quiz" && state.order.length === PER_ROUND) renderQuiz();
+    else if (state.view === "result" && state.order.length === PER_ROUND) renderResult();
+    else renderStart();
+  }
+
+  function renderStart() {
+    const chapters = [...new Set(BANK.map(q => q.chapter))].sort((a, b) => a - b);
+    const history = getHistory().slice(-5).reverse();
+    const official = BANK.filter(q => q.answerSource === "official").length;
+    const inferred = BANK.length - official;
+    const chapterPills = chapters.map(ch =>
+      `<span class="chapter-pill"><b>${String(ch).padStart(2, "0")}</b>第 ${ch} 章 · ${chapterCount(ch)} 题</span>`
+    ).join("");
+    const historyMarkup = history.length ? `<ul class="history-list">${history.map(item => {
+      const pct = Math.round(item.score / (item.total || PER_ROUND) * 100);
+      return `<li class="history-row">
+        <span class="history-date">${esc(formatDate(item.at))}</span>
+        <span class="history-score">${item.score}<small> / ${item.total || PER_ROUND}</small></span>
+        <span class="history-bar" title="正确率 ${pct}%"><i style="width:${pct}%"></i></span>
+      </li>`;
+    }).join("")}</ul>` : `<div class="empty-history">还没有练习记录<br>完成一轮后，成绩会留在这里</div>`;
+
+    app.innerHTML = `
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">数据库系统原理及应用 · 十二章合集</span>
+          <h1>随机三十题，<br><em>把知识过一遍。</em></h1>
+          <p class="hero-lead">从十二次章节测试中随机抽取选择题。做完一轮再交卷，逐题核对正确答案，看看究竟是哪一章还在漏风。</p>
+          <div class="hero-facts">
+            <span class="fact"><strong>${BANK.length}</strong> 道选择题</span>
+            <span class="fact"><strong>12</strong> 套测试</span>
+            <span class="fact"><strong>30</strong> 题 / 轮</span>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" data-action="start">开始一轮 30 题 <span class="btn-arrow">→</span></button>
+            ${history.length ? `<span class="source-note" style="margin:0">上次 ${history[0].score} / ${history[0].total || PER_ROUND}</span>` : ""}
+          </div>
+        </div>
+        <aside class="rules-card" aria-label="本轮规则">
+          <div class="rules-top"><span>One Round</span><span class="stamp">Random</span></div>
+          <div class="big-number">30<span>题</span></div>
+          <ul>
+            <li><b>01</b><span>从 ${BANK.length} 道题中随机抽取，不重复。</span></li>
+            <li><b>02</b><span>可以自由跳题，答题卡会标出完成进度。</span></li>
+            <li><b>03</b><span>交卷后逐题显示你的选择与正确答案。</span></li>
+          </ul>
+          <div class="rules-note">没有倒计时，先把每一题想清楚。</div>
+        </aside>
+      </section>
+
+      <div class="start-lower">
+        <section class="panel">
+          <div class="panel-title"><h2>题库覆盖</h2><span>Chapter Map</span></div>
+          <div class="chapter-grid">${chapterPills}</div>
+          <div class="how-grid">
+            <div class="how-item"><span>抽取</span><p>每轮重新洗牌，30 道题不重复，顺序也随机。</p></div>
+            <div class="how-item"><span>作答</span><p>点选选项或按 A / B / C / D，随时回看修改。</p></div>
+            <div class="how-item"><span>核对</span><p>交卷后给出总分、正确率与每道题的答案。</p></div>
+          </div>
+        </section>
+        <section class="panel history-wrap">
+          <div class="panel-title"><h2>最近成绩</h2><div class="title-side"><span>Recent</span>${history.length ? '<button class="clear-link" data-action="clear-history">清空记录</button>' : ""}</div></div>
+          ${historyMarkup}
+        </section>
+      </div>
+      <p class="source-note">答案说明：${official} 道来自雨课堂原卷的官方阅卷答案；${inferred} 道（第 9、10、12 章未作答原卷）按数据库系统原理教材知识点整理。</p>
+    `;
+  }
+
+  function renderQuiz() {
+    const q = BANK[state.order[state.current]];
+    const answered = answeredCount();
+    const remaining = PER_ROUND - answered;
+    const pct = Math.round(answered / PER_ROUND * 100);
+    const selected = state.answers[q.id] || "";
+    const palette = state.order.map((index, i) => {
+      const item = BANK[index];
+      const isAnswered = Boolean(state.answers[item.id]);
+      return `<button class="palette-btn${i === state.current ? " current" : ""}${isAnswered ? " answered" : ""}" data-action="jump" data-index="${i}" aria-label="第 ${i + 1} 题${isAnswered ? "，已作答" : "，未作答"}">${i + 1}</button>`;
+    }).join("");
+    const options = Object.entries(q.options).map(([letter, text]) => `
+      <button class="option${selected === letter ? " selected" : ""}" data-action="option" data-letter="${letter}" aria-pressed="${selected === letter}">
+        <span class="option-letter">${letter}</span>
+        <span class="option-text">${esc(text)}</span>
+        <span class="option-mark" aria-hidden="true">✓</span>
+      </button>`).join("");
+
+    app.innerHTML = `
+      <section class="quiz-head">
+        <div><span class="eyebrow">Random Practice · 本轮作答</span><h1>随机练习</h1></div>
+        <div class="quiz-count"><strong>${answered} / ${PER_ROUND}</strong>已作答</div>
+      </section>
+      <div class="progress-track" aria-label="答题进度"><span style="width:${pct}%"></span></div>
+      <div class="quiz-layout">
+        <section class="question-card" aria-live="polite">
+          <div class="question-top">
+            <span class="chapter-badge">第 ${q.chapter} 章</span>
+            <span class="q-number">QUESTION ${String(state.current + 1).padStart(2, "0")} / 30</span>
+          </div>
+          <h2>${esc(q.question)}</h2>
+          <div class="options" role="group" aria-label="选项">${options}</div>
+          <div class="question-bottom">
+            <p class="shortcut-hint">快捷键：<kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> 选择 · <kbd>←</kbd><kbd>→</kbd> 切换题目</p>
+            <div class="question-nav">
+              <button class="btn btn-quiet" data-action="prev" ${state.current === 0 ? "disabled" : ""}>← 上一题</button>
+              <button class="btn btn-primary" data-action="next" ${state.current === PER_ROUND - 1 ? "disabled" : ""}>下一题 →</button>
+            </div>
+          </div>
+        </section>
+        <aside class="side-panel">
+          <div class="side-head"><strong>答题卡</strong><span>${remaining} 题待完成</span></div>
+          <div class="palette">${palette}</div>
+          <div class="legend">
+            <span class="legend-item"><i class="legend-dot"></i>未作答</span>
+            <span class="legend-item"><i class="legend-dot done"></i>已作答</span>
+            <span class="legend-item"><i class="legend-dot now"></i>当前题</span>
+          </div>
+          <div class="submit-block">
+            <button class="btn ${remaining === 0 ? "btn-accent" : "btn-quiet"} submit-btn" data-action="submit" ${remaining > 0 ? "disabled" : ""}>
+              ${remaining > 0 ? `还有 ${remaining} 题未答` : "提交并查看答案"}
+            </button>
+            <p class="submit-hint">${remaining > 0 ? "完成全部 30 题后即可交卷" : "交卷后会显示总分与逐题正确答案"}</p>
+          </div>
+        </aside>
+      </div>
+    `;
+  }
+
+  function resultMessage(percent, correct) {
+    if (correct === PER_ROUND) return "满分收卷，稳得很。";
+    if (percent >= 90) return "很稳，再把细节磨一磨。";
+    if (percent >= 80) return "基础扎实，错题值得二刷。";
+    if (percent >= 60) return "及格线以上，回看薄弱章节。";
+    return "先把错题过一遍，再来一轮。";
+  }
+
+  function renderResult() {
+    const info = scoreInfo();
+    const seconds = state.submittedAt ? Math.max(1, Math.round((state.submittedAt - state.startedAt) / 1000)) : 0;
+    const failedChapters = {};
+    for (const index of state.order) {
+      const q = BANK[index];
+      const chosen = state.answers[q.id];
+      if (!chosen || chosen !== q.answer) failedChapters[q.chapter] = (failedChapters[q.chapter] || 0) + 1;
+    }
+    const chapterChips = Object.keys(failedChapters).sort((a, b) => a - b).map(ch =>
+      `<span class="chapter-pill"><b>${String(ch).padStart(2, "0")}</b>第 ${ch} 章 · 错 ${failedChapters[ch]}</span>`
+    ).join("");
+    const listIndices = state.order
+      .map((index, i) => ({ index, i }))
+      .filter(({ index }) => {
+        if (!state.filterWrong) return true;
+        const q = BANK[index];
+        const chosen = state.answers[q.id];
+        return !chosen || chosen !== q.answer;
+      });
+
+    const cards = listIndices.map(({ index, i }) => {
+      const q = BANK[index];
+      const chosen = state.answers[q.id];
+      const isCorrect = chosen === q.answer;
+      const optionMarkup = Object.entries(q.options).map(([letter, text]) => {
+        const correctOption = letter === q.answer;
+        const chosenOption = letter === chosen;
+        let cls = "result-option";
+        if (correctOption) cls += " correct";
+        else if (chosenOption) cls += " wrong";
+        let tag = "";
+        if (correctOption && chosenOption) tag = '<span class="option-tag">你的答案 · 正确</span>';
+        else if (correctOption) tag = '<span class="option-tag">正确答案</span>';
+        else if (chosenOption) tag = '<span class="option-tag">你的选择</span>';
+        return `<div class="${cls}"><span class="letter">${letter}</span><span>${esc(text)}</span>${tag}</div>`;
+      }).join("");
+      const yourAnswer = chosen ? `${chosen}. ${q.options[chosen]}` : "未作答";
+      const correctAnswer = `${q.answer}. ${q.options[q.answer]}`;
+      const sourceLabel = q.answerSource === "official" ? "答案来源：原卷官方阅卷" : "答案依据：教材知识点整理";
+      return `<article class="review-card ${isCorrect ? "ok" : "bad"}">
+        <div class="review-top">
+          <span class="review-num">Q${String(i + 1).padStart(2, "0")}</span>
+          <span class="chapter-badge">第 ${q.chapter} 章</span>
+          <span class="review-verdict ${isCorrect ? "" : "bad"}">${isCorrect ? "答对" : "答错"}</span>
+        </div>
+        <h3>${esc(q.question)}</h3>
+        <div class="review-options">${optionMarkup}</div>
+        <div class="review-foot">
+          <span>你的答案：<strong class="${isCorrect ? "ok" : "bad"}">${esc(yourAnswer)}</strong></span>
+          <span>正确答案：<strong>${esc(correctAnswer)}</strong></span>
+          <span class="answer-source">${sourceLabel}</span>
+        </div>
+      </article>`;
+    }).join("");
+
+    app.innerHTML = `
+      <section class="result-hero">
+        <div class="score-ring" style="--pct:${info.percent}%" aria-label="得分 ${info.correct} / ${info.total}">
+          <div class="score-center"><strong>${info.correct}</strong><span>/ ${info.total}</span><em>${info.percent}% 正确率</em></div>
+        </div>
+        <div class="result-copy">
+          <span class="eyebrow">Score Report · 本轮成绩</span>
+          <h1>${resultMessage(info.percent, info.correct)}</h1>
+          <p>${info.wrong > 0 ? `本轮错了 ${info.wrong} 题。${chapterChips ? "薄弱章节已经标在下方，逐题核对时重点看它们。" : ""}` : "这一轮没有错题。换一组随机题，继续保持手感。"}</p>
+          <div class="result-stats">
+            <div class="result-stat"><strong>${info.correct}</strong><span>答对</span></div>
+            <div class="result-stat"><strong>${info.wrong}</strong><span>答错</span></div>
+            <div class="result-stat"><strong>${info.unanswered}</strong><span>未答</span></div>
+            <div class="result-stat"><strong>${seconds ? durationText(seconds * 1000) : "—"}</strong><span>用时</span></div>
+          </div>
+          ${chapterChips ? `<div class="chapter-grid" style="margin-bottom:22px">${chapterChips}</div>` : ""}
+          <div class="result-actions">
+            <button class="btn btn-primary" data-action="restart">再来一组 30 题 <span class="btn-arrow">→</span></button>
+            <button class="btn btn-light" data-action="home">回到首页</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="review-head">
+        <div>
+          <h2>逐题核对</h2>
+          <p>绿色为正确答案，红色为你选错的选项。答案已全部列出，可直接复盘。</p>
+        </div>
+        <button class="filter-chip ${state.filterWrong ? "active" : ""}" data-action="toggle-wrong">
+          ${state.filterWrong ? "查看全部 30 题" : `只看错题（${info.wrong + info.unanswered}）`}
+        </button>
+      </div>
+      <div class="review-list">${cards || '<div class="empty-review">这一轮没有错题，漂亮。</div>'}</div>
+    `;
+  }
+
+  function chooseOption(letter) {
+    if (state.view !== "quiz") return;
+    const q = BANK[state.order[state.current]];
+    if (!q.options[letter]) return;
+    const y = window.scrollY;
+    state.answers[q.id] = letter;
+    save();
+    render();
+    window.scrollTo(0, y);
+  }
+
+  function jumpTo(index) {
+    if (!Number.isInteger(index) || index < 0 || index >= PER_ROUND) return;
+    state.current = index;
+    save();
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function submitRound() {
+    if (state.view !== "quiz") return;
+    const info = scoreInfo();
+    if (info.unanswered > 0) return;
+    const now = Date.now();
+    state.view = "result";
+    state.submittedAt = now;
+    state.filterWrong = false;
+    addHistory({
+      at: now,
+      score: info.correct,
+      total: info.total,
+      duration: Math.max(0, Math.round((now - state.startedAt) / 1000))
+    });
+    save();
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  app.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-action]");
+    if (!trigger) return;
+    const action = trigger.dataset.action;
+    if (action === "start" || action === "restart") startRound();
+    else if (action === "home") { event.preventDefault(); goHome(); }
+    else if (action === "option") chooseOption(trigger.dataset.letter);
+    else if (action === "prev") { state.current = Math.max(0, state.current - 1); save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    else if (action === "next") { state.current = Math.min(PER_ROUND - 1, state.current + 1); save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    else if (action === "jump") jumpTo(Number(trigger.dataset.index));
+    else if (action === "submit") submitRound();
+    else if (action === "toggle-wrong") { state.filterWrong = !state.filterWrong; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    else if (action === "clear-history") {
+      if (window.confirm("清空所有练习记录和本轮进度？")) {
+        try { localStorage.removeItem(HISTORY_KEY); localStorage.removeItem(SESSION_KEY); } catch (_) {}
+        state = emptyState();
+        render();
+      }
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (state.view !== "quiz") return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const key = event.key;
+    if (/^[a-dA-D]$/.test(key)) { event.preventDefault(); chooseOption(key.toUpperCase()); }
+    else if (key === "ArrowRight" && state.current < PER_ROUND - 1) { event.preventDefault(); state.current++; save(); render(); }
+    else if (key === "ArrowLeft" && state.current > 0) { event.preventDefault(); state.current--; save(); render(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
